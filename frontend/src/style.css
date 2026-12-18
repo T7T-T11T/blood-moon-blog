@@ -75,6 +75,54 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== 字号阶梯 ===== */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-body: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 30px;
+  --fs-3xl: 38px;
+  --fs-hero: clamp(44px, 7.4vw, 92px);
+  --fs-h2-page: clamp(28px, 3.4vw, 38px);
+
+  /* ===== 行高 ===== */
+  --lh-tight: 1.08;
+  --lh-snug: 1.45;
+  --lh-normal: 1.75;
+  --lh-body: 1.95;
+
+  /* ===== 间距阶梯（补缺，不覆盖已有 4/8/16/24/32）===== */
+  --space-2xs: 2px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --section-gap: clamp(48px, 7vw, 96px);
+
+  /* ===== 版心 ===== */
+  --measure: 38em;
+  --container: 1160px;
+
+  /* ===== 展示字体：中文没有 Impact 字形，靠字重和字距出力量 ===== */
+  --font-display: 'Inter Tight', 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+
+  /* ===== 文字链接色（--primary 只做填充）===== */
+  --link: #3267a8;
+  --link-hover: #24507f;
+
+  /* ===== 首页 hero 专属色 ===== */
+  --hero-bg: #dff2ff;
+  --hero-slab: #ffe17a;
+  --hero-line: #bfd8ea;
+  --hero-mint: #c9f0dc;
+
+  /* ===== 代码块表面 ===== */
+  --code-surface: #0f1622;
+  --code-ink: #dbe4f0;
 }
 
 /* ========== 亮色主题 ========== */
@@ -1360,7 +1408,7 @@ body {
 }
 
 /* ========== 骨架屏 / Shimmer ========== */
-.shimmer { background: #e7eef3; }
+.shimmer { background: var(--bg-hover); }
 
 /* ========== 列表项微动画 ========== */
 .list-item-enter-active {
@@ -1373,137 +1421,127 @@ body {
   color: white;
 }
 
-/* ========== 前台奶油游乐场主题（覆盖历史暗色硬编码） ========== */
-.front-layout :is(.search-page, .archive-page, .tags-page, .category-page, .tag-page, .article-detail) {
-  background: transparent !important;
-  color: var(--text-primary) !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page) .hero,
-.front-layout :is(.category-page, .tag-page) .page-header {
-  color: #29334a !important;
-  background: linear-gradient(135deg, rgba(203, 234, 255, .88), rgba(255, 244, 190, .88)) !important;
-  border-bottom: 1px solid #cbd9df !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page) .hero::before {
-  background: radial-gradient(circle, rgba(120, 200, 160, .28), transparent 70%) !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page) :is(.hero-title, .hero-eyebrow, .hero-subtitle, .hero-tagline),
-.front-layout :is(.category-page, .tag-page) :is(.page-title, .eyebrow, .page-subtitle) {
-  color: #29334a !important;
-  background: none !important;
-  -webkit-text-fill-color: #29334a !important;
-  text-shadow: none !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page) .hero-eyebrow,
-.front-layout :is(.category-page, .tag-page) .eyebrow {
-  color: #3979ba !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page) .hero-orb {
-  background: radial-gradient(circle, rgba(241, 167, 189, .28), transparent 70%) !important;
-}
-
-.front-layout :is(.search-page, .archive-page, .tags-page, .category-page, .tag-page) :is(.content-wrapper, .content-main, .search-form) {
-  color: var(--text-primary) !important;
-}
-
-.front-layout .search-form {
-  background: rgba(255, 253, 247, .92) !important;
-  border-color: #d9d2c2 !important;
-  box-shadow: 0 12px 34px rgba(79, 143, 220, .09) !important;
-}
-
-.front-layout :is(.search-page, .category-page, .tag-page) .article-row:hover {
-  background: rgba(203, 234, 255, .46) !important;
-}
-
-.front-layout :is(.search-page, .category-page, .tag-page) :is(.accent-bar, .search-btn) {
-  background: #4f8fdc !important;
-}
-
-.front-layout .tags-page :is(.tag-item, .skeleton-tag) {
-  color: #29334a !important;
-  background: rgba(255, 253, 247, .9) !important;
-  border-color: #d9d2c2 !important;
-}
-
-.front-layout .tags-page .tag-count {
-  color: #526176 !important;
-  background: #eaf6ff !important;
-}
-
-.front-layout :is(.archive-page) :is(.timeline-skeleton, .skeleton-line, .skeleton-label) {
-  background: #e6eef3 !important;
-}
-
-.front-layout .article-detail :is(.article-content, .related-card, .nav-card, .toc-sidebar-inner) {
-  color: var(--text-primary) !important;
-  background: rgba(255, 253, 247, .92) !important;
-  border-color: #d9d2c2 !important;
-}
-
-/* 前台内容不使用硬直线框，改为柔和的留白与圆角层次。 */
-.front-layout .archive-page .content-wrapper {
-  background: transparent !important;
-}
-
-.front-layout .article-detail .article-content {
-  padding: clamp(26px, 4vw, 52px) !important;
-  border: 0 !important;
-  border-radius: 28px !important;
-  box-shadow: 0 14px 38px rgba(67, 93, 118, 0.08) !important;
-}
-
-.front-layout .article-detail :is(.article-header, .share-bar, .interaction-bar, .article-footer, .article-tags, .comment-section, .related-section) {
-  border-color: transparent !important;
-}
-
-.front-layout .article-detail :is(.related-card-title, .article-title, .toc-title, .nav-title) {
-  color: #29334a !important;
-}
-
-.front-layout .article-detail :is(.article-summary, .related-excerpt, .related-meta) {
-  color: #626b7c !important;
-}
-
-.front-layout .article-detail :is(.code-block-wrapper, pre, .code-block-header, .cover-placeholder) {
-  color: #29334a !important;
-  background: #eef5fb !important;
-  border-color: #cbd9df !important;
-}
-
-.front-layout .article-detail :is(.code-block-lang, .code-copy-btn) {
-  color: #526176 !important;
-}
-
-.front-layout .async-state {
-  color: #29334a !important;
-  background: rgba(255, 253, 247, .92) !important;
-  border-color: rgba(79, 143, 220, .35) !important;
-}
-
-.shimmer { background: #e7eef3; }
-
 /* Keyboard navigation and long translated text. */
-:focus-visible { outline: 3px solid #3267a8; outline-offset: 3px; }
-.skip-link { position: fixed; inset-inline-start: 16px; top: -100px; z-index: 10000; padding: 12px; background: #fffdf7; color: #29334a; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.skip-link { position: fixed; inset-inline-start: 16px; top: -100px; z-index: 10000; padding: 12px; background: var(--bg-card); color: var(--text-primary); }
 .skip-link:focus { top: 8px; }
 .front-layout { overflow-wrap: anywhere; }
 .front-layout img, .front-layout video { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1 !important; transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 .front-layout .article-row { position: relative; }
 .front-layout .article-link { color: inherit; text-decoration: none; }
 .front-layout .article-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.front-layout .article-link:focus-visible::after { outline: 3px solid #3267a8; outline-offset: 3px; }
+.front-layout .article-link:focus-visible::after { outline: 3px solid var(--link); outline-offset: 3px; }
 .front-layout .reveal:focus-within { opacity: 1; transform: none; }
-.front-layout :is(input, textarea):focus-visible { outline: 3px solid #3267a8; outline-offset: 3px; }
+.front-layout :is(input, textarea):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .front-layout :is(.article-card, .related-card, .friend-chip, .tag-item, .nav-card):hover { transform: none; }
+}
 
 @media (max-width: 480px) { .front-layout .footer { padding-bottom: 120px; } .front-layout .back-to-top { bottom: 120px; } }
+/* ========== 入场动效 ==========
+   只有 JS 起来后（html.reveal-ready）才把元素藏起来，
+   这样脚本挂了、被拦截了也不会出现「内容全空」。
+   .reveal 的过渡交给各组件自己的 transition，这里只管首帧状态。 */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.6s var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 统一 hover 语言：上浮 3px + 边框染色 */
+.front-layout :is(.article-card, .related-card, .friend-chip, .tag-item, .nav-card) {
+  transition:
+    transform var(--dur-normal) var(--ease-out),
+    border-color var(--dur-normal) var(--ease-out),
+    box-shadow var(--dur-normal) var(--ease-out),
+    background var(--dur-normal) var(--ease-out);
+}
+.front-layout :is(.article-card, .related-card, .friend-chip, .tag-item, .nav-card):hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+/* ========== 深色主题：只覆盖同名变量，组件不用改 ========== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --primary: #7fb0e8;
+  --primary-light: #a8cbf2;
+  --primary-dark: #5b8ec7;
+  --primary-bg: rgba(127, 176, 232, 0.16);
+  --accent: #e8c86a;
+  --accent-pink: #c8a2b8;
+  --accent-mint: #86cfae;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #818cf8;
+
+  --text-primary: #e9e5da;
+  --text-secondary: #b9c0cd;
+  --text-tertiary: #8d94a4;
+  --text-placeholder: #6b7383;
+  --text-body: #c2c8d4;
+  --code-bg: #0d1117;
+  --code-color: #a8cbf2;
+
+  --bg-body: #101319;
+  --bg-card: #191f29;
+  --bg-hover: #222a37;
+  --bg-sidebar: #0c0f14;
+
+  --border: #2c3444;
+  --border-light: #232a36;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --link: #a8cbf2;
+  --link-hover: #cfe2f8;
+
+  --hero-bg: #151b26;
+  --hero-slab: #241f33;
+  --hero-line: #2b3444;
+  --hero-mint: #1d2a2c;
+
+  --code-surface: #0b0f16;
+  --code-ink: #cfd8e6;
+}
+
+/* 布局层里写死的浅色，深色下兜住 */
+[data-theme='dark'] .front-layout .fixed-bg {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(232, 200, 106, 0.09), transparent 34%),
+    radial-gradient(circle at 84% 16%, rgba(127, 176, 232, 0.12), transparent 36%),
+    #101319;
+}
+[data-theme='dark'] .front-layout .fixed-bg-overlay {
+  background: radial-gradient(circle at 30% 78%, rgba(200, 162, 184, 0.07), transparent 32%);
+}
+[data-theme='dark'] .front-layout .navbar,
+[data-theme='dark'] .front-layout .navbar.scrolled {
+  background: rgba(16, 19, 25, 0.86);
+  border-bottom-color: rgba(44, 52, 68, 0.9);
+}
+[data-theme='dark'] .front-layout .mobile-menu {
+  background: rgba(16, 19, 25, 0.98);
+}
+[data-theme='dark'] .front-layout :is(.search-box, .admin-entry, .language-select) {
+  background: rgba(25, 31, 41, 0.9);
+}
+[data-theme='dark'] .front-layout .search-box:focus-within {
+  background: var(--bg-card);
+}

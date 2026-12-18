@@ -209,14 +209,9 @@ onUnmounted(() => {
 .hero {
   position: relative;
   padding: 120px 32px 80px;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 9, 18, 0.55) 0%,
-    rgba(10, 14, 26, 0.45) 50%,
-    rgba(18, 24, 40, 0.65) 100%
-  );
+  background: linear-gradient(180deg, var(--primary-bg) 0%, transparent 92%);
   overflow: hidden;
-  color: #fff;
+  color: var(--text-primary);
   isolation: isolate;
   border-bottom: 1px solid var(--border);
 }
@@ -261,7 +256,7 @@ onUnmounted(() => {
   font-size: clamp(40px, 7vw, 64px);
   font-weight: 800;
   letter-spacing: -2px;
-  background: linear-gradient(180deg, #ffffff 0%, #fca5a5 60%, #dc2626 100%);
+  background: linear-gradient(180deg, var(--text-primary) 0%, var(--primary) 62%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -457,8 +452,8 @@ onUnmounted(() => {
 /* 高亮关键词 */
 :deep(.article-title mark),
 :deep(.article-excerpt mark) {
-  background: rgba(220, 38, 38, 0.25);
-  color: #fca5a5;
+  background: var(--accent);
+  color: var(--text-primary);
   padding: 1px 3px;
   border-radius: 3px;
 }

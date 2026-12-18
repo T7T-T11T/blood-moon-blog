@@ -30,10 +30,10 @@
           :key="tag.id"
           :to="`/tag/${tag.slug}`"
           class="tag-item"
+          :class="`tone-${index % 4}`"
           :style="{
             '--font-size': getTagSize(tag.article_count),
-            '--delay': `${index * 50}ms`,
-            '--hue': getTagHue(index)
+            '--delay': `${index * 50}ms`
           }"
         >
           <span class="tag-name">#{{ tag.name }}</span>
@@ -77,15 +77,7 @@ function getTagSize(count) {
   return `${size}px`;
 }
 
-/**
- * 获取标签颜色色相值
- * @param {number} index - 标签索引
- * @returns {number} 色相值（0-360）
- */
-function getTagHue(index) {
-  // 使用黄金角度分布颜色，使相邻颜色差异大
-  return (index * 137.508) % 360;
-}
+/* 标签配色：四色轮换（tone-0 ~ tone-3），具体颜色见下方 .tag-item.tone-* */
 
 /**
  * 加载标签列表
@@ -116,7 +108,7 @@ onMounted(() => {
 /* ========== Hero 区域 ========== */
 .tags-page {
   min-height: 100vh;
-  background: #0a0a0f;
+  background: transparent;
 }
 
 .hero {
@@ -132,25 +124,26 @@ onMounted(() => {
 }
 
 .hero-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 4px;
-  color: #c62828;
+  font-size: var(--fs-xs, 12px);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: var(--link);
   margin-bottom: 16px;
 }
 
 .hero-title {
-  font-size: 48px;
-  font-weight: 700;
-  color: #fff;
   margin: 0 0 16px;
-  letter-spacing: -1px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .hero-subtitle {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.6);
   margin: 0;
+  font-size: var(--fs-body, 17px);
+  color: var(--text-secondary);
 }
 
 .hero-orb {
@@ -160,7 +153,7 @@ onMounted(() => {
   transform: translate(-50%, -50%);
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(198, 40, 40, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--primary-bg) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -183,7 +176,7 @@ onMounted(() => {
 .skeleton-tag {
   width: 100px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-hover);
   border-radius: 20px;
   animation: skeleton-pulse 1.5s ease-in-out infinite;
 }
@@ -222,28 +215,42 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.85);
   font-size: var(--font-size);
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--tone-ink, var(--text-primary));
+  text-decoration: none;
+  background: var(--tone-bg, var(--bg-card));
+  border: 1px solid var(--tone-line, var(--border));
+  border-radius: 24px;
   transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-  animation: tagFadeIn 0.5s ease forwards;
+    transform var(--dur-normal) var(--ease-out),
+    box-shadow var(--dur-normal) var(--ease-out);
+  animation: tagFadeIn 0.5s var(--ease-out) forwards;
   animation-delay: var(--delay);
   opacity: 0;
 }
 
 .tag-item:hover {
-  transform: translateY(-4px) scale(1.05);
-  background: hsla(var(--hue), 70%, 40%, 0.2);
-  border-color: hsla(var(--hue), 70%, 50%, 0.5);
-  box-shadow: 0 8px 32px hsla(var(--hue), 70%, 50%, 0.2);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 四色轮换：对应 --primary / --accent / --accent-mint / --accent-pink */
+.tag-item.tone-0 {
+  --tone-bg: var(--primary-bg);
+  --tone-line: var(--border);
+}
+.tag-item.tone-1 {
+  --tone-bg: rgba(242, 200, 75, 0.18);
+  --tone-line: rgba(242, 200, 75, 0.45);
+}
+.tag-item.tone-2 {
+  --tone-bg: rgba(120, 200, 160, 0.18);
+  --tone-line: rgba(120, 200, 160, 0.45);
+}
+.tag-item.tone-3 {
+  --tone-bg: rgba(241, 167, 189, 0.2);
+  --tone-line: rgba(241, 167, 189, 0.45);
 }
 
 @keyframes tagFadeIn {
@@ -262,16 +269,15 @@ onMounted(() => {
 }
 
 .tag-count {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
   padding: 2px 8px;
-  background: rgba(255, 255, 255, 0.08);
+  font-size: var(--fs-xs, 12px);
+  color: var(--text-tertiary);
+  background: var(--bg-card);
   border-radius: 10px;
 }
 
 .tag-item:hover .tag-count {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  color: var(--link);
 }
 
 /* ========== 空状态 ========== */
@@ -281,20 +287,20 @@ onMounted(() => {
 }
 
 .empty-icon {
-  color: rgba(255, 255, 255, 0.1);
+  color: var(--border);
   margin-bottom: 24px;
 }
 
 .empty-title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #fff;
   margin: 0 0 8px;
+  font-size: var(--fs-lg, 20px);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .empty-desc {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--fs-sm, 14px);
+  color: var(--text-tertiary);
   margin: 0;
 }
 

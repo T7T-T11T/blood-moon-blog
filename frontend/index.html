@@ -6,6 +6,18 @@
     <meta name="theme-color" content="#f7f3e8" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
+    <!-- 主题防闪：在样式生效前定好 data-theme，避免深色用户先看到一帧米黄 -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('site-theme') || 'auto';
+          var dark =
+            mode === 'dark' ||
+            (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
     <!-- ========== SEO 基础 ========== -->
     <title>寿冬与秋 - 记录技术与成长</title>
     <meta
@@ -68,6 +80,10 @@
         background: radial-gradient(circle at 35% 35%, #78b8ef, #4f8fdc 55%, #3267a8);
         box-shadow: 0 0 30px rgba(79, 143, 220, 0.35);
         animation: loading-pulse 1.5s ease-in-out infinite;
+      }
+      /* 深色下不要闪一块米黄 */
+      html[data-theme='dark'] #app-loading {
+        background: #101319;
       }
       @keyframes loading-pulse {
         0%,

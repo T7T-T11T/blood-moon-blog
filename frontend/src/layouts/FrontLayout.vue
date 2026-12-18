@@ -51,7 +51,16 @@
               @keyup.enter="handleSearch"
             />
           </div>
-          <router-link to="/admin" class="admin-entry" :title="t('管理后台')">
+          <!-- 明暗切换：浅色 → 深色 → 跟随系统 -->
+          <button
+            type="button"
+            class="theme-toggle"
+            :aria-label="`主题：${themeLabel}`"
+            :title="`主题：${themeLabel}`"
+            @click="cycleTheme"
+          >
+            <el-icon><Sunny v-if="!isDark" /><Moon v-else /></el-icon>
+          </button>          <router-link to="/admin" class="admin-entry" :title="t('管理后台')">
             <el-icon><Setting /></el-icon>
           </router-link>
           <button
@@ -141,7 +150,8 @@
 import { t, locale, setLocale } from '@/utils/locale';
 import { ref, computed, onMounted, onUnmounted, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { Search, Setting } from '@element-plus/icons-vue';
+import { Search, Setting, Sunny, Moon } from '@element-plus/icons-vue';
+import { cycleTheme, isDark, themeLabel } from '@/utils/theme';
 import { getSettings, settingsState } from '../api/settings';
 // 非首屏组件异步加载：减小主包体积、加快首屏
 const MusicPlayer = defineAsyncComponent(() => import('../components/MusicPlayer.vue'));
@@ -742,5 +752,32 @@ onUnmounted(() => {
   .footer-inner {
     padding: 24px 16px;
   }
+}
+/* ===== 明暗切换按钮 ===== */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color var(--dur-normal) var(--ease-out),
+    border-color var(--dur-normal) var(--ease-out),
+    transform var(--dur-normal) var(--ease-out);
+}
+.theme-toggle:hover {
+  color: var(--link);
+  border-color: var(--primary);
+  transform: rotate(-12deg);
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
 }
 </style>

@@ -232,13 +232,7 @@ onUnmounted(() => {
   margin: 0 auto;
   padding: 72px 32px 48px;
   text-align: center;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 9, 18, 0.55) 0%,
-    rgba(10, 14, 26, 0.45) 50%,
-    rgba(18, 24, 40, 0.65) 100%
-  );
-  backdrop-filter: blur(2px);
+  background: linear-gradient(180deg, var(--primary-bg) 0%, transparent 92%);
   transition: opacity 0.8s ease-out;
 }
 
@@ -246,8 +240,8 @@ onUnmounted(() => {
   margin: 0 0 14px;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 5px;
-  color: var(--text-tertiary);
+  letter-spacing: 0.28em;
+  color: var(--link);
 }
 
 .page-title {
@@ -278,7 +272,6 @@ onUnmounted(() => {
   max-width: 960px;
   margin: 0 auto;
   padding: 0 32px 80px;
-  background: rgba(10, 14, 26, 0.3);
 }
 
 /* ========== 文章列表（横向布局，与首页一致） ========== */
@@ -427,7 +420,7 @@ onUnmounted(() => {
 .skeleton-line {
   height: 14px;
   border-radius: 6px;
-  background: #1a2035;
+  background: var(--bg-hover);
 }
 
 .w-40 {

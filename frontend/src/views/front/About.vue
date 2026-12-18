@@ -221,8 +221,8 @@ onUnmounted(() => {
   padding: 110px 32px 76px;
   background: linear-gradient(135deg, rgba(203, 234, 255, .9), rgba(255, 244, 190, .9));
   overflow: hidden;
-  color: #29334a;
-  border-bottom: 1px solid #d9d2c2;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
   isolation: isolate;
 }
 
@@ -252,7 +252,7 @@ onUnmounted(() => {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .18em;
-  color: #3979ba;
+  color: var(--primary-dark);
 }
 
 .hero-title {
@@ -262,7 +262,7 @@ onUnmounted(() => {
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1;
-  color: #29334a;
+  color: var(--text-primary);
 }
 
 .hero-tagline {
@@ -270,7 +270,7 @@ onUnmounted(() => {
   max-width: 560px;
   font-size: clamp(15px, 2vw, 17px);
   font-weight: 500;
-  color: #5c6d82;
+  color: var(--text-secondary);
 }
 
 .hero-orb {
@@ -295,7 +295,7 @@ onUnmounted(() => {
 .block {
   padding: 34px;
   margin-bottom: 30px;
-  background: rgba(255, 253, 247, .92);
+  background: var(--bg-card);
   border-radius: 24px;
   box-shadow: 0 14px 36px rgba(67, 93, 118, .08);
   opacity: 0;
@@ -316,14 +316,14 @@ onUnmounted(() => {
   font-weight: 800;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #3979ba;
+  color: var(--primary-dark);
 }
 
 .block-text {
   margin: 0;
   font-size: 17px;
   line-height: 1.9;
-  color: #29334a;
+  color: var(--text-primary);
   letter-spacing: .2px;
 }
 
@@ -338,7 +338,7 @@ onUnmounted(() => {
   padding: 8px 18px;
   font-size: 14px;
   font-weight: 500;
-  color: #3267a8;
+  color: var(--primary-dark);
   background: rgba(79, 143, 220, .12);
   border-radius: 20px;
   transition:
@@ -349,7 +349,7 @@ onUnmounted(() => {
 
 .skill-tag:hover {
   transform: translateY(-3px);
-  background: #4f8fdc;
+  background: var(--primary);
   color: #fff;
 }
 
@@ -361,7 +361,7 @@ onUnmounted(() => {
 }
 
 .contact-item {
-  border-bottom: 1px solid #e9e3d6;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .contact-item:last-child {
@@ -389,7 +389,7 @@ onUnmounted(() => {
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #9298a3;
+  color: var(--text-tertiary);
 }
 
 .contact-value {
@@ -397,7 +397,7 @@ onUnmounted(() => {
   min-width: 0;
   font-size: 17px;
   font-weight: 600;
-  color: #29334a;
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -405,21 +405,21 @@ onUnmounted(() => {
 }
 
 .contact-link:hover .contact-value {
-  color: #3267a8;
+  color: var(--primary-dark);
 }
 
 .contact-arrow {
   flex-shrink: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #9298a3;
+  color: var(--text-tertiary);
   transition:
     transform .25s var(--ease-spring),
     color .25s var(--ease-out);
 }
 
 .contact-link:hover .contact-arrow {
-  color: #4f8fdc;
+  color: var(--primary);
   transform: translateX(6px);
 }
 

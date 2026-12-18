@@ -224,8 +224,8 @@ async function submitApply() {
   padding: 110px 32px 76px;
   background: linear-gradient(135deg, rgba(203, 234, 255, .9), rgba(255, 244, 190, .9));
   overflow: hidden;
-  color: #29334a;
-  border-bottom: 1px solid #d9d2c2;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
   isolation: isolate;
 }
 
@@ -255,7 +255,7 @@ async function submitApply() {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .18em;
-  color: #3979ba;
+  color: var(--primary-dark);
 }
 
 .hero-title {
@@ -265,7 +265,7 @@ async function submitApply() {
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1;
-  color: #29334a;
+  color: var(--text-primary);
 }
 
 .hero-tagline {
@@ -273,7 +273,7 @@ async function submitApply() {
   max-width: 560px;
   font-size: clamp(15px, 2vw, 17px);
   font-weight: 500;
-  color: #5c6d82;
+  color: var(--text-secondary);
 }
 
 /* ========== 友链网格 ========== */
@@ -287,8 +287,8 @@ async function submitApply() {
 }
 
 .link-card {
-  background: rgba(255, 253, 247, .94);
-  border: 1px solid #d9d2c2;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: 0 12px 30px rgba(79, 113, 143, .08);
   opacity: 0;
@@ -306,7 +306,7 @@ async function submitApply() {
 }
 
 .link-card:hover {
-  border-color: #4f8fdc;
+  border-color: var(--primary);
   box-shadow: 0 16px 40px rgba(79, 143, 220, .16);
   transform: translateY(-4px);
 }
@@ -326,7 +326,7 @@ async function submitApply() {
   height: 54px;
   border-radius: 16px;
   object-fit: cover;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--bg-card);
   box-shadow: 0 3px 10px rgba(79, 113, 143, .18);
 }
 
@@ -339,12 +339,12 @@ async function submitApply() {
   margin: 0 0 6px;
   font-size: 16px;
   font-weight: 800;
-  color: #29334a;
+  color: var(--text-primary);
   transition: color .2s var(--ease-out);
 }
 
 .link-card:hover .link-name {
-  color: #3267a8;
+  color: var(--primary-dark);
 }
 
 .link-cat {
@@ -354,7 +354,7 @@ async function submitApply() {
   vertical-align: 2px;
   font-size: 11px;
   font-weight: 700;
-  color: #3979ba;
+  color: var(--primary-dark);
   background: rgba(79, 143, 220, .12);
   border-radius: 999px;
 }
@@ -374,14 +374,14 @@ async function submitApply() {
   flex-shrink: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #9298a3;
+  color: var(--text-tertiary);
   transition:
     transform .25s var(--ease-spring),
     color .2s var(--ease-out);
 }
 
 .link-card:hover .link-arrow {
-  color: #4f8fdc;
+  color: var(--primary);
   transform: translateX(4px);
 }
 
@@ -390,15 +390,15 @@ async function submitApply() {
   max-width: 760px;
   margin: 48px auto 0;
   padding: 30px;
-  background: rgba(255, 253, 247, .94);
-  border: 1px solid #d9d2c2;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: 0 14px 36px rgba(67, 93, 118, .08);
 }
 
 .apply-title {
   font-size: 20px;
-  color: #29334a;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
@@ -419,9 +419,9 @@ async function submitApply() {
   width: 100%;
   padding: 11px 15px;
   font-size: 14px;
-  color: #29334a;
+  color: var(--text-primary);
   background: #f4efe2;
-  border: 1px solid #d9d2c2;
+  border: 1px solid var(--border);
   border-radius: 12px;
   outline: none;
   transition: border-color .2s, box-shadow .2s;
@@ -429,7 +429,7 @@ async function submitApply() {
 
 .apply-input:focus,
 .apply-textarea:focus {
-  border-color: #4f8fdc;
+  border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(79, 143, 220, .16);
 }
 
@@ -464,7 +464,7 @@ async function submitApply() {
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  background: #4f8fdc;
+  background: var(--primary);
   border: none;
   border-radius: 20px;
   cursor: pointer;

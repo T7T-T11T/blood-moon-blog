@@ -23,15 +23,23 @@ import App from './App.vue';
 import router from './router';
 import './style.css';
 import lazyLoad from './directives/lazyLoad';
+import { initTheme } from './utils/theme';
+import { installReveal } from './utils/reveal';
 
 const app = createApp(App);
 
-// 注册 Pinia 状态管理（user/theme store 各自手动 localStorage 持久化，无需插件）
+// 注册 Pinia 状态管理（user store 手动 localStorage 持久化；主题状态在 utils/theme.js）
 const pinia = createPinia();
 app.use(pinia);
 
 // 注册 Vue Router 路由
 app.use(router);
+
+// 主题：接管 <html data-theme>（首屏防闪已在 index.html 完成）
+initTheme();
+
+// 入场动效：路由切换后重新观察 .reveal
+installReveal(router);
 
 
 // 注册图片懒加载自定义指令
