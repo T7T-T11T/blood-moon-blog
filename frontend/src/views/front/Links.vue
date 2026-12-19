@@ -260,9 +260,7 @@ async function submitApply() {
 
 .hero-title {
   margin: 0 0 20px;
-  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Microsoft YaHei', sans-serif;
   font-size: clamp(46px, 7vw, 76px);
-  font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1;
   color: var(--text-primary);
