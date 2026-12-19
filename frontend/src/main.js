@@ -22,6 +22,7 @@ if (import.meta.env.DEV && window.location.hostname === '127.0.0.1') {
 import App from './App.vue';
 import router from './router';
 import './style.css';
+import './styles/code-highlight.css';
 import lazyLoad from './directives/lazyLoad';
 import { initTheme } from './utils/theme';
 import { installReveal } from './utils/reveal';

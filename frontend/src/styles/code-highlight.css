@@ -1,0 +1,89 @@
+/* ============================================================================
+ * 代码高亮配色（highlight.js 11 token 类名）
+ *
+ * 设计前提：正文代码块在浅色 / 深色下都是同一块深色屏幕（--code-surface），
+ * 所以两套 token 只在明度上做微调，色相始终落在站点已有的墨色系：
+ * 砖红（--paper-accent）、月光蓝（加载月亮）、苔绿、旧金色。
+ *
+ * 只作用于文章正文里的代码块；行内 code 沿用原有单色样式，不被这里的规则碰到。
+ * ========================================================================== */
+
+:root {
+  --hl-keyword: #d8875f;
+  --hl-string: #9cbd88;
+  --hl-number: #d9b06a;
+  --hl-comment: #8c8577;
+  --hl-function: #86b3d9;
+  --hl-type: #c6a3d4;
+  --hl-variable: #dbcaa7;
+  --hl-tag: #d08b7a;
+  --hl-insert: #8fbf8a;
+}
+
+/* 深色底更暗，token 整体提亮一档，避免糊在一起 */
+[data-theme='dark'] {
+  --hl-keyword: #e89b73;
+  --hl-string: #a9c996;
+  --hl-number: #e2bd78;
+  --hl-comment: #7f7768;
+  --hl-function: #8fbfe6;
+  --hl-type: #cfaedc;
+  --hl-variable: #e3d2b0;
+  --hl-tag: #dc9a88;
+  --hl-insert: #97c492;
+}
+
+/* 代码块本体：底色已在 .code-block-wrapper 上，这里只保证 token 色不被行内 code 规则吃掉 */
+html body .front-layout .article-detail .article-body pre code {
+  color: var(--code-ink);
+  background: transparent;
+  border: 0;
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-section, .hljs-name) {
+  color: var(--hl-keyword);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-string, .hljs-regexp, .hljs-attribute, .hljs-meta .hljs-string, .hljs-char, .hljs-escape) {
+  color: var(--hl-string);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-built_in, .hljs-quote) {
+  color: var(--hl-number);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-comment, .hljs-code, .hljs-formula) {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-title, .hljs-title.function_, .hljs-function, .hljs-meta, .hljs-link) {
+  color: var(--hl-function);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-type, .hljs-title.class_, .hljs-title.class_.inherited__, .hljs-class .hljs-title) {
+  color: var(--hl-type);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-property, .hljs-params, .hljs-selector-attr, .hljs-selector-pseudo) {
+  color: var(--hl-variable);
+}
+
+html body .front-layout .article-detail .article-body pre code :is(.hljs-tag, .hljs-selector-id, .hljs-selector-class, .hljs-deletion, .hljs-subst) {
+  color: var(--hl-tag);
+}
+
+html body .front-layout .article-detail .article-body pre code .hljs-addition {
+  color: var(--hl-insert);
+}
+
+/* 标点、运算符压到墨色，避免满屏彩色 */
+html body .front-layout .article-detail .article-body pre code :is(.hljs-punctuation, .hljs-operator) {
+  color: var(--code-ink);
+  opacity: 0.72;
+}
+
+/* 行号 / 选中态：深色底上选中不要变成系统蓝 */
+html body .front-layout .article-detail .article-body pre ::selection {
+  background: rgba(226, 161, 115, 0.28);
+}

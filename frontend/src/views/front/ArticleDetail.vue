@@ -290,6 +290,8 @@ import { getArticleDetail, getRelatedArticles } from '../../api/articles';
 import { toggleLike, getLikeStatus, getLikeCount } from '../../api/likes';
 import { useUserStore } from '../../stores/user';
 import CommentSection from '../../components/front/CommentSection.vue';
+import { applyArticleSeo } from '../../utils/seo';
+import { highlightCodeBlocks } from '../../utils/codeHighlight';
 import ReadingProgress from '../../components/front/ReadingProgress.vue';
 import GGBondSticker from '../../components/common/GGBondSticker.vue';
 import { getGGBondMood } from '@/utils/ggbond';
@@ -615,17 +617,10 @@ const articleJsonLd = computed(() => {
   });
 });
 
-/** 更新页面标题与描述（SEO） */
+/** 更新页面标题 / 描述 / canonical / OG（见 utils/seo.js） */
 function updateSeo() {
   if (!article.value) return;
-  document.title = article.value.title + ' - 寿冬与秋';
-  let desc = document.querySelector('meta[name="description"]');
-  if (!desc) {
-    desc = document.createElement('meta');
-    desc.name = 'description';
-    document.head.appendChild(desc);
-  }
-  desc.content = article.value.summary || ('寿冬与秋 - ' + article.value.title);
+  applyArticleSeo(article.value, route.path);
 }
 
 /** 阅读字号调节（A- / A+，记忆用户偏好） */
@@ -674,6 +669,7 @@ async function loadArticle() {
     initRevealObserver();
     initImageLightbox();
     initCodeBlocks();
+    highlightCodeBlocks(articleBodyRef.value);
     updateActiveToc();
     fetchInteractionStatus();
     // 加载相关文章
