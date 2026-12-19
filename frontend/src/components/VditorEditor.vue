@@ -16,6 +16,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { uploadAudio, uploadImage, uploadVideo } from '@/api/upload';
+import vditorIconScript from 'vditor/dist/js/icons/ant.js?raw';
 
 const props = defineProps({
   modelValue: { type: String, default: '' },
@@ -149,6 +150,34 @@ function buildToolbar() {
   ];
 }
 
+// Vditor 的图标 sprite 由 addScriptSync() 注入：同步 XHR 取回后塞进「内联 <script>」执行。
+// 本站 CSP 为 script-src 'self'（未开 unsafe-inline），内联脚本被浏览器静默拦截，
+// 于是 sprite 从未进入 DOM，工具栏所有 <use xlink:href="#vditor-icon-*"> 解析失败、按钮空白。
+// 这里改为直接把 sprite 当 DOM 插入，不执行任何脚本，CSP 无需放宽。
+function ensureVditorIconSprite() {
+  if (document.getElementById('vditor-icon-sprite')) return;
+  const start = vditorIconScript.indexOf('`');
+  const end = vditorIconScript.lastIndexOf('`');
+  if (start < 0 || end <= start) {
+    console.warn('[vditor] 图标 sprite 解析失败，工具栏图标可能空白');
+    return;
+  }
+  const holder = document.createElement('div');
+  holder.insertAdjacentHTML('afterbegin', vditorIconScript.slice(start + 1, end));
+  const svg = holder.firstElementChild;
+  if (!svg) return;
+  svg.id = 'vditor-icon-sprite';
+  svg.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(svg, document.body.firstChild);
+  // 占位 script：让 addScriptSync 直接 return false，省掉一次 42KB 同步请求和一条 CSP 违规。
+  if (!document.getElementById('vditorIconScript')) {
+    const stub = document.createElement('script');
+    stub.id = 'vditorIconScript';
+    stub.type = 'text/javascript';
+    document.head.appendChild(stub);
+  }
+}
+
 function setEditorValue(value) {
   if (!instance.value) return;
   const markdown = toMarkdown(value);
@@ -169,6 +198,7 @@ async function loadEditor() {
       import('vditor/dist/index.css')
     ]);
     turndown = createTurndown(TurndownService);
+    ensureVditorIconSprite();
   let editor;
   editor = new Vditor(editorMount.value, {
     mode: 'wysiwyg',
