@@ -175,6 +175,7 @@ async function loadEditor() {
     lang: 'zh_CN',
     theme: 'classic',
     icon: 'ant',
+    cdn: `${window.location.origin}/vditor`,
     minHeight: 520,
     placeholder: props.placeholder,
     toolbar: buildToolbar(),

@@ -33,9 +33,7 @@
 /api/*
   Cache-Control: no-store
 
-# ========== 后台编辑器 ==========
-# Vditor 的 lute / highlight.js / 字体是从 unpkg 拉的，后台路由需要单独放宽。
-# 顺序不能反：先有 /* 的 CSP，再用 ! 摘掉，再按 /admin/* 重设一个更宽的。
-/admin/*
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://unpkg.com; connect-src 'self' https://blood-moon-blog-api.2198789717.workers.dev https://unpkg.com; worker-src 'self'; manifest-src 'self'
+# Vditor 编辑器静态资源（本地化，跟随依赖版本变化）- 30 天缓存
+# 放在最后，确保不被上面的 /*.{js,css}（一年缓存）覆盖
+/vditor/*
+  Cache-Control: public, max-age=2592000
