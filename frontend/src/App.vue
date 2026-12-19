@@ -39,13 +39,20 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn';
 import { computed, ref, onMounted, onBeforeUnmount, watchEffect } from 'vue';
 import { settingsState, getSettings } from '@/api/settings';
 import { startVersionCheck } from '@/utils/version';
+import { setSiteInfo, applyRouteSeo } from '@/utils/seo';
 
 const route = useRoute();
 watchEffect(() => {
   document.documentElement.lang = locale.value;
-  // 标题使用站点设置里的名称（设置加载后会自动重算）
-  const siteName = settingsState.siteName || '寿冬与秋';
-  if (route.name !== 'ArticleDetail') document.title = `${t(route.meta.title || siteName)} - ${siteName}`;
+  // 站点信息或路由变化时重写整套 meta（标题 / canonical / OG / Twitter）
+  // 文章详情页拿到数据后会再覆盖一次，这里先给一张通用的文章卡片
+  setSiteInfo({
+    name: settingsState.siteName,
+    description: settingsState.siteDescription,
+    url: settingsState.siteUrl,
+    author: settingsState.authorName
+  });
+  applyRouteSeo(route, { translate: t });
 });
 
 /** @type {import('vue').Ref<boolean>} 是否显示版本更新提示 */

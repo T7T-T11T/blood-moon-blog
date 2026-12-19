@@ -17,7 +17,15 @@
     />
     <meta name="keywords" content="博客,技术分享,前端开发,Vue,Node.js,个人博客,血月" />
     <meta name="author" content="寿冬与秋" />
+    <!-- canonical：这里是爬虫兜底值，运行时由 utils/seo.js 按当前路由改写 -->
     <link rel="canonical" href="https://blood-moon-blog.pages.dev/" />
+    <!-- RSS 发现：指向真能返回 200 的 Workers 地址（Pages 不支持把外部域代理成 200） -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="寿冬与秋"
+      href="https://blood-moon-blog-api.2198789717.workers.dev/api/rss"
+    />
     <!-- 构建版本号：每次构建生成唯一 ID，用于检测版本更新 -->
     <meta name="app-version" content="__APP_VERSION__" />
 
@@ -41,6 +49,7 @@
       name="twitter:image"
       content="https://blood-moon-blog.pages.dev/blood-moon-logo-new.png"
     />
+    <meta name="twitter:image:alt" content="寿冬与秋博客血月 Logo" />
 
     <!-- ========== API 预连接（减少请求延迟） ========== -->
     <link rel="dns-prefetch" href="https://blood-moon-blog-api.2198789717.workers.dev" />
