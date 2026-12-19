@@ -2097,3 +2097,205 @@ html body .front-layout .footer-divider {
         font-size: 19px;
     }
 }
+
+
+/* ===== 后台纸感统一层 / admin paper layer ===== */
+/* 只作用于 .admin-layout，前台不受影响；配色全部走 --paper-* token */
+
+html body .admin-layout {
+  /* Element Plus 主色：浅色档位混纸卡，深色模式下自动跟着变深 */
+  --el-color-primary: var(--paper-accent);
+  --el-color-primary-light-3: color-mix(in srgb, var(--paper-accent) 70%, var(--paper-card));
+  --el-color-primary-light-5: color-mix(in srgb, var(--paper-accent) 50%, var(--paper-card));
+  --el-color-primary-light-7: color-mix(in srgb, var(--paper-accent) 30%, var(--paper-card));
+  --el-color-primary-light-8: color-mix(in srgb, var(--paper-accent) 20%, var(--paper-card));
+  --el-color-primary-light-9: color-mix(in srgb, var(--paper-accent) 10%, var(--paper-card));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--paper-accent) 80%, #000000);
+
+  --el-color-success: #4f7a56;
+  --el-color-warning: #a97b2c;
+  --el-color-danger: var(--paper-seal);
+  --el-color-error: var(--paper-seal);
+  --el-color-info: var(--paper-muted);
+
+  --el-bg-color: var(--paper-card);
+  --el-bg-color-page: var(--paper-bg);
+  --el-bg-color-overlay: var(--paper-card);
+
+  --el-text-color-primary: var(--paper-ink);
+  --el-text-color-regular: var(--paper-ink-soft);
+  --el-text-color-secondary: var(--paper-muted);
+  --el-text-color-placeholder: var(--paper-muted);
+  --el-text-color-disabled: var(--paper-muted);
+
+  --el-border-color: var(--paper-rule-strong);
+  --el-border-color-light: var(--paper-rule);
+  --el-border-color-lighter: var(--paper-rule);
+  --el-border-color-extra-light: var(--paper-rule);
+  --el-border-color-dark: var(--paper-rule-strong);
+  --el-border-color-darker: var(--paper-rule-strong);
+
+  --el-fill-color: var(--paper-tint);
+  --el-fill-color-light: var(--paper-tint);
+  --el-fill-color-lighter: var(--paper-tint);
+  --el-fill-color-extra-light: var(--paper-tint);
+  --el-fill-color-blank: var(--paper-card);
+
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 3px;
+  --el-border-radius-round: 999px;
+
+  --el-box-shadow: 0 12px 32px rgba(35, 40, 44, 0.08);
+  --el-box-shadow-light: 0 6px 18px rgba(35, 40, 44, 0.06);
+  --el-box-shadow-lighter: 0 2px 8px rgba(35, 40, 44, 0.05);
+
+  --el-font-size-base: 14px;
+
+  color: var(--paper-ink-soft);
+  font-family: var(--font-body, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif);
+}
+
+/* 侧栏：纸底 + 右侧一条 hairline */
+html body .admin-layout .admin-sidebar {
+  background: var(--paper-card);
+  border-right: 1px solid var(--paper-rule);
+}
+
+/* 顶栏：去掉浮起阴影，改一条底线 */
+html body .admin-layout .admin-header {
+  background: color-mix(in srgb, var(--paper-card) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--paper-rule);
+  box-shadow: none;
+}
+
+/* 标题用衬线，跟前台编辑气质对齐 */
+html body .admin-layout .page-title,
+html body .admin-layout .admin-content h1,
+html body .admin-layout .admin-content h2 {
+  font-family: var(--font-serif);
+  color: var(--paper-ink);
+  letter-spacing: 0.01em;
+}
+
+/* ---- Element Plus：卡片 ---- */
+html body .admin-layout .el-card {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: none;
+}
+html body .admin-layout .el-card__header {
+  border-bottom: 1px solid var(--paper-rule);
+  padding: 14px 18px;
+}
+html body .admin-layout .el-card__body { padding: 18px; }
+
+/* ---- 按钮：方形一点，主按钮赭色实心 ---- */
+html body .admin-layout .el-button {
+  border-radius: 4px;
+  font-weight: 500;
+  border-color: var(--paper-rule-strong);
+  color: var(--paper-ink-soft);
+  background: transparent;
+}
+html body .admin-layout .el-button:hover {
+  color: var(--paper-accent);
+  border-color: var(--paper-accent);
+  background: var(--paper-tint);
+}
+html body .admin-layout .el-button--primary {
+  background: var(--paper-accent);
+  border-color: var(--paper-accent);
+  color: #fffaf0;
+}
+html body .admin-layout .el-button--primary:hover {
+  background: color-mix(in srgb, var(--paper-accent) 84%, #000000);
+  border-color: color-mix(in srgb, var(--paper-accent) 84%, #000000);
+  color: #fffaf0;
+}
+html body .admin-layout .el-button--danger {
+  background: var(--paper-seal);
+  border-color: var(--paper-seal);
+  color: #fffaf0;
+}
+html body .admin-layout .el-button.is-text,
+html body .admin-layout .el-button.is-link {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---- 表格：表头纸色，行间 hairline ---- */
+html body .admin-layout .el-table {
+  --el-table-border-color: var(--paper-rule);
+  --el-table-header-bg-color: var(--paper-tint);
+  --el-table-tr-bg-color: transparent;
+  --el-table-row-hover-bg-color: var(--paper-tint);
+  --el-table-text-color: var(--paper-ink-soft);
+  --el-table-header-text-color: var(--paper-muted);
+  background: transparent;
+}
+html body .admin-layout .el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+html body .admin-layout .el-table__inner-wrapper::before { display: none; }
+
+/* ---- 输入框：hairline，不要大面积阴影 ---- */
+html body .admin-layout .el-input__wrapper,
+html body .admin-layout .el-textarea__inner,
+html body .admin-layout .el-select__wrapper {
+  background: var(--paper-card);
+  box-shadow: 0 0 0 1px var(--paper-rule) inset;
+  border-radius: 4px;
+}
+html body .admin-layout .el-input__wrapper.is-focus,
+html body .admin-layout .el-textarea__inner:focus,
+html body .admin-layout .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--paper-accent) inset;
+}
+
+/* ---- 标签 / 分页 / 弹窗 ---- */
+html body .admin-layout .el-tag {
+  border-radius: 3px;
+  border-color: var(--paper-rule-strong);
+  background: var(--paper-tint);
+  color: var(--paper-ink-soft);
+}
+html body .admin-layout .el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: transparent;
+  color: var(--paper-ink-soft);
+}
+html body .admin-layout .el-dialog {
+  border: 1px solid var(--paper-rule);
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(35, 40, 44, 0.14);
+}
+html body .admin-layout .el-dialog__header {
+  border-bottom: 1px solid var(--paper-rule);
+  padding-bottom: 14px;
+}
+html body .admin-layout .el-message-box {
+  border: 1px solid var(--paper-rule);
+  border-radius: 8px;
+}
+
+/* 下拉菜单是 teleport 到 body 的，单独压一层 */
+html body .el-dropdown__popper.el-popper,
+html body .el-select__popper.el-popper,
+html body .el-picker__popper.el-popper {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(35, 40, 44, 0.12);
+}
+html body .el-dropdown-menu {
+  background: transparent;
+}
+html body .el-dropdown-menu__item:not(.is-disabled):hover {
+  background: var(--paper-tint);
+  color: var(--paper-ink);
+}

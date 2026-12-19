@@ -493,4 +493,118 @@ async function handleLogin() {
 .login-form :deep(.el-input__inner),.login-form :deep(.el-input__inner:-webkit-autofill) { color: #29334a !important; -webkit-text-fill-color: #29334a !important; -webkit-box-shadow: 0 0 0 1000px #fff inset !important; caret-color: #4f8fdc; }
 .login-form :deep(.el-input__prefix),.login-form :deep(.el-input__clear:hover),.login-form :deep(.el-input__password),.login-form :deep(.el-input__wrapper.is-focus .el-input__password) { color: #4f8fdc !important; filter: none; }
 .submit-btn,.submit-btn:hover { background: linear-gradient(135deg,#78c8a0,#4f8fdc) !important; box-shadow: 0 12px 28px rgba(79,143,220,.24); }
+
+/* ===== 纸感登录层 / paper login layer ===== */
+/* 覆盖上面两层历史主题（暗色血月底稿 + 奶油游乐场），全部走 --paper-* token */
+.login-page { background: var(--paper-bg); color: var(--paper-ink); }
+.brand-panel { background: var(--paper-card); border-right: 1px solid var(--paper-rule); }
+.brand-bg {
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(circle at 30% 18%, rgba(161, 85, 42, 0.05), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(140, 133, 119, 0.05) 3px 4px);
+  opacity: 1;
+}
+.brand-overlay { background: linear-gradient(90deg, transparent 0%, transparent 68%, var(--paper-card) 100%); }
+.brand-glow { display: none; }
+.brand-mascot { opacity: .95; mix-blend-mode: multiply; filter: grayscale(.1) contrast(.98); -webkit-mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 62%, transparent 94%); mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 62%, transparent 94%); }
+[data-theme='dark'] .brand-mascot { mix-blend-mode: normal; opacity: .72; filter: grayscale(.2) brightness(.92); }
+.brand-inner {
+  padding: 0;
+  width: min(100%, 440px);
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.brand-mark { margin-bottom: 40px; }
+.moon-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper-seal);
+  box-shadow: none;
+}
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: var(--paper-ink);
+  background: none;
+  -webkit-text-fill-color: var(--paper-ink);
+  filter: none;
+}
+.brand-tagline { color: var(--paper-ink-soft); font-size: 15px; line-height: 1.8; }
+.form-panel { background: var(--paper-bg); }
+.form-card {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: 0 18px 44px rgba(35, 40, 44, .06);
+  backdrop-filter: none;
+}
+.form-title {
+  font-family: var(--font-serif);
+  color: var(--paper-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.form-subtitle { color: var(--paper-muted); }
+.login-form {
+  --el-input-bg-color: var(--paper-card);
+  --el-input-text-color: var(--paper-ink);
+  --el-input-border-color: var(--paper-rule);
+  --el-input-focus-border-color: var(--paper-accent);
+}
+.login-form :deep(.el-input__wrapper),
+.login-form :deep(.el-input__wrapper:hover),
+.login-form :deep(.el-input__wrapper.is-focus) {
+  background: var(--paper-card) !important;
+  border: 1px solid var(--paper-rule) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--paper-rule) inset !important;
+}
+.login-form :deep(.el-input__wrapper:hover) { border-color: var(--paper-rule-strong) !important; }
+.login-form :deep(.el-input__wrapper.is-focus) {
+  border-color: var(--paper-accent) !important;
+  box-shadow: 0 0 0 1px var(--paper-accent) inset !important;
+}
+.login-form :deep(.el-input__inner),
+.login-form :deep(.el-input__inner:-webkit-autofill) {
+  color: var(--paper-ink) !important;
+  -webkit-text-fill-color: var(--paper-ink) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--paper-card) inset !important;
+  caret-color: var(--paper-accent);
+}
+.login-form :deep(.el-input__inner::placeholder) {
+  color: var(--paper-muted) !important;
+  -webkit-text-fill-color: var(--paper-muted);
+}
+.login-form :deep(.el-input__prefix),
+.login-form :deep(.el-input__clear),
+.login-form :deep(.el-input__clear:hover),
+.login-form :deep(.el-input__password),
+.login-form :deep(.el-input__wrapper.is-focus .el-input__password) {
+  color: var(--paper-muted) !important;
+  filter: none;
+}
+.submit-btn {
+  height: 48px;
+  border-radius: 4px;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  background: var(--paper-accent) !important;
+  color: #fffaf0;
+  box-shadow: none;
+}
+.submit-btn:hover {
+  background: color-mix(in srgb, var(--paper-accent) 84%, #000000) !important;
+  transform: none;
+  box-shadow: none;
+}
+.submit-btn:active { transform: none; }
+.form-footer { color: var(--paper-muted); }
 </style>

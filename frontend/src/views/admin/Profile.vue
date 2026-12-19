@@ -392,7 +392,7 @@ onMounted(() => {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary) 0%, #0891b2 100%);
+  background: var(--paper-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -492,7 +492,7 @@ onMounted(() => {
   display: block;
   font-size: 24px;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--paper-accent);
   line-height: 1.2;
 }
 

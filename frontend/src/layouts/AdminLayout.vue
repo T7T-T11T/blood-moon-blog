@@ -207,17 +207,17 @@ async function handleCommand(command) {
 <style scoped>
 /* ========== 管理后台黑红暗色主题 ========== */
 .admin-layout {
-  --admin-bg: #eef5fb;
-  --admin-card: #fffdf7;
-  --admin-hover: #eaf6ff;
-  --admin-border: #d9d2c2;
-  --admin-text: #29334a;
-  --admin-text-secondary: #626b7c;
-  --admin-text-tertiary: #9298a3;
-  --admin-primary: #4f8fdc;
-  --admin-primary-light: #78b8ef;
-  --admin-primary-dark: #3267a8;
-  --admin-shadow: rgba(79, 113, 143, 0.14);
+  --admin-bg: var(--paper-bg);
+  --admin-card: var(--paper-card);
+  --admin-hover: var(--paper-tint);
+  --admin-border: var(--paper-rule);
+  --admin-text: var(--paper-ink);
+  --admin-text-secondary: var(--paper-ink-soft);
+  --admin-text-tertiary: var(--paper-muted);
+  --admin-primary: var(--paper-accent);
+  --admin-primary-light: var(--paper-accent);
+  --admin-primary-dark: var(--paper-accent);
+  --admin-shadow: rgba(35, 40, 44, 0.07);
 }
 
 /* ========== 布局主容器 ========== */
@@ -231,14 +231,14 @@ async function handleCommand(command) {
 .sidebar-mask {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(35, 40, 44, 0.45);
   z-index: 99;
 }
 
 /* ========== 左侧导航栏 ========== */
 .admin-sidebar {
   width: 220px;
-  background: linear-gradient(180deg, #dff2ff 0%, #fff4c8 100%);
+  background: var(--paper-card);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -255,30 +255,31 @@ async function handleCommand(command) {
   align-items: center;
   gap: 10px;
   padding: 20px 24px;
-  border-bottom: 1px solid rgba(79, 143, 220, 0.16);
+  border-bottom: 1px solid var(--paper-rule);
 }
 
 .admin-brand-image {
   width: 40px;
   height: 40px;
   object-fit: cover;
-  border: 2px solid #ffffff;
-  border-radius: 12px 8px 14px 9px;
-  box-shadow: 3px 3px 0 #78c8a0;
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: none;
 }
 
 .logo-text {
-  color: #29334a;
-  font-size: 16px;
-  font-weight: 800;
+  color: var(--paper-ink);
+  font-size: 15px;
+  font-weight: 700;
   display: grid;
-  line-height: 1.15;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .logo-text small {
-  color: #3979ba;
-  font-size: 8px;
-  letter-spacing: .12em;
+  color: var(--paper-accent);
+  font-size: 9px;
+  letter-spacing: .2em;
 }
 
 .sidebar-mascot {
@@ -287,16 +288,16 @@ async function handleCommand(command) {
   gap: 11px;
   margin: 0 14px 14px;
   padding: 11px;
-  color: #46536a;
-  background: linear-gradient(135deg, rgba(120, 200, 160, .28), rgba(255, 225, 122, .34));
-  border: 1px dashed rgba(79, 143, 220, .4);
-  border-radius: 18px;
+  color: var(--paper-ink-soft);
+  background: var(--paper-tint);
+  border: 1px dashed var(--paper-rule-strong);
+  border-radius: 8px;
 }
 
 .sidebar-mascot p { font-size: 11px; line-height: 1.4; }
-.sidebar-mascot strong { color: #3267a8; }
+.sidebar-mascot strong { color: var(--paper-accent); }
 .sidebar-mascot :deep(.ggbond-sticker) { flex: 0 0 auto; }
-.sidebar-mascot :deep(.ggbond-sticker img) { box-shadow: 2px 3px 0 #4f8fdc; border-width: 2px; }
+.sidebar-mascot :deep(.ggbond-sticker img) { box-shadow: none; border-width: 1px; }
 
 .sidebar-nav {
   flex: 1;
@@ -311,9 +312,8 @@ async function handleCommand(command) {
 .nav-group-title {
   font-size: 11px;
   font-weight: 600;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  color: var(--paper-muted);
+  letter-spacing: 0.14em;
   padding: 0 12px 8px;
 }
 
@@ -323,9 +323,9 @@ async function handleCommand(command) {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  color: #94a3b8;
+  color: var(--paper-ink-soft);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   font-size: 14px;
   font-weight: 500;
   transition: all 0.2s var(--ease-out);
@@ -333,23 +333,23 @@ async function handleCommand(command) {
 }
 
 .nav-item:hover {
-  color: #3267a8;
-  background: rgba(79, 143, 220, 0.1);
+  color: var(--paper-ink);
+  background: var(--paper-tint);
 }
 
 .nav-item.active {
-  color: #29334a;
-  background: linear-gradient(135deg, rgba(120, 200, 160, 0.26), rgba(255, 225, 122, 0.3));
-  box-shadow: 0 4px 12px rgba(79, 143, 220, 0.1);
+  color: var(--paper-ink);
+  background: var(--paper-tint);
+  box-shadow: none;
 }
 
 /* 激活态左侧指示条 */
 .nav-item.active::before {
   content: '';
-  width: 3px;
+  width: 2px;
   height: 16px;
-  background: linear-gradient(180deg, var(--admin-primary), #78c8a0);
-  border-radius: 2px;
+  background: var(--paper-accent);
+  border-radius: 0;
   margin-right: -6px;
 }
 
@@ -361,15 +361,15 @@ async function handleCommand(command) {
   width: 32px;
   height: 32px;
   margin-left: auto;
-  color: #64748b;
+  color: var(--paper-muted);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s var(--ease-out);
 }
 
 .sidebar-refresh:hover {
-  color: var(--primary-light);
-  background: rgba(79, 143, 220, 0.1);
+  color: var(--paper-accent);
+  background: var(--paper-tint);
 }
 
 .sidebar-refresh .rotating {
@@ -384,7 +384,7 @@ async function handleCommand(command) {
 
 .sidebar-footer {
   padding: 16px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--paper-rule);
 }
 
 .back-to-site {
@@ -392,16 +392,16 @@ async function handleCommand(command) {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  color: #94a3b8;
+  color: var(--paper-ink-soft);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   font-size: 13px;
   transition: all 0.2s var(--ease-out);
 }
 
 .back-to-site:hover {
-  color: var(--admin-primary-light);
-  background: rgba(79, 143, 220, 0.1);
+  color: var(--paper-accent);
+  background: var(--paper-tint);
 }
 
 /* ========== 右侧主区域 ========== */
@@ -421,7 +421,7 @@ async function handleCommand(command) {
   padding: 0 32px;
   height: 60px;
   border-bottom: 1px solid var(--admin-border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -490,11 +490,11 @@ async function handleCommand(command) {
 }
 
 .avatar {
-  background: linear-gradient(135deg, var(--admin-primary) 0%, #991b1b 100%);
+  background: var(--paper-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: #fffaf0;
   font-weight: 600;
   font-size: 14px;
 }

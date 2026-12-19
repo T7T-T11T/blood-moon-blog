@@ -187,8 +187,8 @@ function initPieChart(articleStats) {
       trigger: 'item',
       formatter: '{b}: {c} 篇（{d}%）',
       backgroundColor: 'rgba(255, 253, 247, .97)',
-      borderColor: '#d9d2c2',
-      textStyle: { color: '#29334a' }
+      borderColor: '#d8cfba',
+      textStyle: { color: '#23282c' }
     },
     legend: {
       bottom: 0,
@@ -196,16 +196,16 @@ function initPieChart(articleStats) {
       itemWidth: 8,
       itemHeight: 8,
       itemGap: 16,
-      textStyle: { color: '#687184', fontSize: 12 }
+      textStyle: { color: '#4c5259', fontSize: 12 }
     },
-    color: ['#78c8a0', '#ffd166'],
+    color: ['#a1552a', '#8c8577'],
     title: {
       text: String(total),
       subtext: '文章总数',
       left: 'center',
       top: '35%',
-      textStyle: { color: '#29334a', fontSize: 26, fontWeight: 700 },
-      subtextStyle: { color: '#9298a3', fontSize: 12 }
+      textStyle: { color: '#23282c', fontSize: 26, fontWeight: 700 },
+      subtextStyle: { color: '#8c8577', fontSize: 12 }
     },
     series: [
       {
@@ -213,7 +213,7 @@ function initPieChart(articleStats) {
         radius: ['52%', '72%'],
         center: ['50%', '45%'],
         avoidLabelOverlap: false,
-        itemStyle: { borderRadius: 6, borderColor: '#fffdf7', borderWidth: 3 },
+        itemStyle: { borderRadius: 6, borderColor: '#f8f4ea', borderWidth: 3 },
         label: { show: false },
         emphasis: {
           scaleSize: 6,
@@ -221,7 +221,7 @@ function initPieChart(articleStats) {
             show: true,
             fontSize: 14,
             fontWeight: 600,
-            color: '#29334a',
+            color: '#23282c',
             formatter: '{b}\n{c} 篇'
           }
         },
@@ -247,16 +247,16 @@ function initLineChart(trend) {
     tooltip: {
       trigger: 'axis',
       backgroundColor: 'rgba(255, 253, 247, .97)',
-      borderColor: '#d9d2c2',
-      textStyle: { color: '#29334a' }
+      borderColor: '#d8cfba',
+      textStyle: { color: '#23282c' }
     },
     grid: { left: 36, right: 18, top: 24, bottom: 28 },
     xAxis: {
       type: 'category',
       data: dates,
       boundaryGap: false,
-      axisLine: { lineStyle: { color: '#e0dacb' } },
-      axisLabel: { color: '#9298a3', fontSize: 11 },
+      axisLine: { lineStyle: { color: '#d8cfba' } },
+      axisLabel: { color: '#8c8577', fontSize: 11 },
       axisTick: { show: false }
     },
     yAxis: {
@@ -264,7 +264,7 @@ function initLineChart(trend) {
       minInterval: 1,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { color: '#9298a3', fontSize: 11 },
+      axisLabel: { color: '#8c8577', fontSize: 11 },
       splitLine: { lineStyle: { color: 'rgba(79, 113, 143, 0.12)' } }
     },
     series: [
@@ -304,15 +304,15 @@ function initBarChart(articles) {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
       backgroundColor: 'rgba(255, 253, 247, .97)',
-      borderColor: '#d9d2c2',
-      textStyle: { color: '#29334a' }
+      borderColor: '#d8cfba',
+      textStyle: { color: '#23282c' }
     },
     grid: { left: 40, right: 24, top: 20, bottom: 44 },
     xAxis: {
       type: 'category',
       data: names,
-      axisLine: { lineStyle: { color: '#e0dacb' } },
-      axisLabel: { color: '#9298a3', fontSize: 11, interval: 0, rotate: 18 },
+      axisLine: { lineStyle: { color: '#d8cfba' } },
+      axisLabel: { color: '#8c8577', fontSize: 11, interval: 0, rotate: 18 },
       axisTick: { show: false }
     },
     yAxis: {
@@ -320,7 +320,7 @@ function initBarChart(articles) {
       minInterval: 1,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { color: '#9298a3', fontSize: 11 },
+      axisLabel: { color: '#8c8577', fontSize: 11 },
       splitLine: { lineStyle: { color: 'rgba(79, 113, 143, 0.12)' } }
     },
     series: [

@@ -432,9 +432,9 @@ onMounted(fetchList);
   align-items: center;
   margin-bottom: 24px;
   padding: 20px 24px;
-  background: rgba(15, 20, 35, 0.6);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--paper-card);
+  border-radius: 6px;
+  border: 1px solid var(--paper-rule);
 }
 
 .header-left {
@@ -444,16 +444,17 @@ onMounted(fetchList);
 }
 
 .page-title {
+  font-family: var(--font-serif);
   font-size: 22px;
-  font-weight: 600;
-  color: #fff;
+  font-weight: 700;
+  color: var(--paper-ink);
   margin: 0;
 }
 
 .count-badge {
   padding: 4px 12px;
-  background: rgba(220, 38, 38, 0.15);
-  color: #fca5a5;
+  background: var(--paper-tint);
+  color: var(--paper-seal);
   border-radius: 14px;
   font-size: 13px;
   font-weight: 500;
@@ -461,10 +462,10 @@ onMounted(fetchList);
 
 /* 表格容器 */
 .table-container {
-  background: rgba(15, 20, 35, 0.6);
-  border-radius: 12px;
+  background: var(--paper-card);
+  border-radius: 6px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--paper-rule);
 }
 
 /* 音乐信息单元格 */
@@ -480,8 +481,8 @@ onMounted(fetchList);
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(239, 68, 68, 0.1));
-  color: #fca5a5;
+  background: var(--paper-tint);
+  color: var(--paper-seal);
   border-radius: 8px;
 }
 
@@ -493,18 +494,18 @@ onMounted(fetchList);
 .music-title {
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: var(--paper-ink);
 }
 
 .music-artist {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--paper-ink-soft);
 }
 
 /* 文件提示 */
 .file-hint {
   font-size: 12px;
-  color: #64748b;
+  color: var(--paper-muted);
   margin-top: 4px;
 }
 
@@ -520,17 +521,17 @@ onMounted(fetchList);
   background: transparent;
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(255, 255, 255, 0.03);
-  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.04);
-  --el-table-border-color: rgba(255, 255, 255, 0.06);
-  --el-table-header-text-color: #cbd5e1;
-  --el-table-text-color: #e2e8f0;
-  --el-table-header-text-color: #cbd5e1;
+  --el-table-header-bg-color: var(--paper-tint);
+  --el-table-row-hover-bg-color: var(--paper-tint);
+  --el-table-border-color: var(--paper-rule);
+  --el-table-header-text-color: var(--paper-muted);
+  --el-table-text-color: var(--paper-ink-soft);
+  --el-table-header-text-color: var(--paper-muted);
 }
 
 :deep(.el-table th.el-table__cell) {
-  background: rgba(255, 255, 255, 0.03);
-  color: #cbd5e1;
+  background: var(--paper-tint);
+  color: var(--paper-muted);
 }
 
 :deep(.el-table td.el-table__cell) {

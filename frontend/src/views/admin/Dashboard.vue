@@ -339,34 +339,39 @@ onMounted(() => {
   align-items: center;
   gap: 16px;
   padding: 22px 24px;
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: none;
 }
 
 .stat-icon {
   width: 52px;
   height: 52px;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--paper-accent);
+  border: 1px solid var(--paper-rule);
   flex-shrink: 0;
 }
 
 /* 渐变主题色 */
 .stat-icon.teal {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: var(--paper-tint);
 }
 .stat-icon.blue {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: var(--paper-tint);
+  color: var(--paper-ink-soft);
 }
 .stat-icon.amber {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: var(--paper-tint);
+  color: var(--paper-seal);
 }
 .stat-icon.violet {
-  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  background: var(--paper-tint);
+  color: var(--paper-muted);
 }
 
 .stat-info {
@@ -376,9 +381,10 @@ onMounted(() => {
 
 .stat-value {
   display: block;
+  font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--paper-ink);
   line-height: 1.2;
 }
 
@@ -396,9 +402,10 @@ onMounted(() => {
 }
 
 .content-card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--paper-card);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -544,7 +551,7 @@ onMounted(() => {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  background: #ef4444;
+  background: var(--paper-seal);
   color: #fff;
   border-radius: 9px;
   font-size: 11px;
@@ -585,16 +592,17 @@ onMounted(() => {
 .todo-icon {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-md);
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--paper-accent);
+  border: 1px solid var(--paper-rule);
   flex-shrink: 0;
 }
 
 .todo-icon.comment {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: var(--paper-seal);
 }
 
 .todo-info {
@@ -649,22 +657,22 @@ onMounted(() => {
   background: var(--primary);
 }
 .log-dot.category {
-  background: #f59e0b;
+  background: var(--paper-accent);
 }
 .log-dot.tag {
-  background: #8b5cf6;
+  background: var(--paper-ink-soft);
 }
 .log-dot.comment {
-  background: #10b981;
+  background: var(--paper-muted);
 }
 .log-dot.user {
-  background: #3b82f6;
+  background: var(--paper-rule-strong);
 }
 .log-dot.link {
-  background: #ec4899;
+  background: var(--paper-seal);
 }
 .log-dot.music {
-  background: #06b6d4;
+  background: var(--paper-muted);
 }
 
 .log-info {

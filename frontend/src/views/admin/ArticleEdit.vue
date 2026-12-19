@@ -659,7 +659,7 @@ onUnmounted(() => {
   padding: 0;
   margin: -24px -32px;
   min-height: calc(100vh - 60px);
-  background: linear-gradient(135deg, #f6f9f5 0%, #fffcf3 48%, #f2faf7 100%);
+  background: var(--paper-bg);
 }
 
 .edit-container {
@@ -685,7 +685,7 @@ onUnmounted(() => {
 .writing-kicker {
   display: block;
   margin-bottom: 7px;
-  color: #579678;
+  color: var(--paper-accent);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -693,7 +693,7 @@ onUnmounted(() => {
 
 .writing-intro p {
   margin: 0;
-  color: #84938d;
+  color: var(--paper-muted);
   font-size: 13px;
 }
 
@@ -705,7 +705,7 @@ onUnmounted(() => {
 .title-input :deep(.el-input__wrapper) {
   min-height: 58px;
   padding: 0 18px;
-  border: 1px solid #dde7dc;
+  border: 1px solid var(--paper-rule);
   border-radius: 16px;
   background: rgba(255, 255, 252, 0.78);
   box-shadow: 0 8px 22px rgba(59, 92, 70, 0.04);
@@ -714,7 +714,7 @@ onUnmounted(() => {
 .title-input :deep(.el-input__inner) {
   font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 700;
-  color: #28403a;
+  color: var(--paper-ink);
   line-height: 1.3;
 }
 
@@ -731,13 +731,13 @@ onUnmounted(() => {
 .summary-input :deep(.el-textarea__inner) {
   min-height: 78px !important;
   padding: 13px 16px;
-  border: 1px solid #e0e8df;
+  border: 1px solid var(--paper-rule);
   border-radius: 14px;
   background: rgba(255, 255, 252, 0.7);
   box-shadow: none;
   font-size: 14px;
   line-height: 1.6;
-  color: #566a62;
+  color: var(--paper-ink-soft);
 }
 
 .editor-caption {
@@ -745,12 +745,12 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 16px;
   margin: 0 2px 9px;
-  color: #82928a;
+  color: var(--paper-muted);
   font-size: 12px;
 }
 
 .editor-caption span:first-child {
-  color: #4e7765;
+  color: var(--paper-accent);
   font-weight: 700;
 }
 
@@ -773,7 +773,7 @@ onUnmounted(() => {
   flex-shrink: 0;
   padding: 42px 28px;
   background: rgba(255, 254, 250, 0.72);
-  border-left: 1px solid #e3eade;
+  border-left: 1px solid var(--paper-rule);
   overflow-y: auto;
 }
 
@@ -784,7 +784,7 @@ onUnmounted(() => {
 .panel-title {
   font-size: 12px;
   font-weight: 800;
-  color: #577266;
+  color: var(--paper-ink-soft);
   margin: 0 0 16px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -795,7 +795,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #e7ede4;
+  border-bottom: 1px solid var(--paper-rule);
   gap: 12px;
 }
 
@@ -810,7 +810,7 @@ onUnmounted(() => {
 
 .setting-label {
   font-size: 13px;
-  color: #70837a;
+  color: var(--paper-muted);
   white-space: nowrap;
 }
 
@@ -821,8 +821,8 @@ onUnmounted(() => {
 .setting-select :deep(.el-select__wrapper) {
   min-height: 31px;
   border-radius: 10px;
-  background: #f7fbf6;
-  box-shadow: 0 0 0 1px #dce7db inset;
+  background: var(--paper-tint);
+  box-shadow: 0 0 0 1px var(--paper-rule) inset;
 }
 
 .setting-item-block .setting-select {
@@ -835,7 +835,7 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #e7ede4;
+  border-bottom: 1px solid var(--paper-rule);
 }
 
 .info-item:last-child {
@@ -844,12 +844,12 @@ onUnmounted(() => {
 
 .info-label {
   font-size: 13px;
-  color: #71837a;
+  color: var(--paper-muted);
 }
 
 .info-value {
   font-size: 13px;
-  color: #435850;
+  color: var(--paper-ink);
   font-weight: 500;
 }
 
@@ -870,7 +870,7 @@ onUnmounted(() => {
 
 .action-buttons .cancel-button {
   justify-content: center;
-  color: #8b9993;
+  color: var(--paper-muted);
 }
 
 /* 自动保存状态提示 */
@@ -880,10 +880,10 @@ onUnmounted(() => {
   gap: 6px;
   margin-top: 12px;
   padding: 8px 10px;
-  background: #edf6ee;
+  background: var(--paper-tint);
   border-radius: 10px;
   font-size: 12px;
-  color: #638070;
+  color: var(--paper-ink-soft);
   animation: fadeIn 0.3s ease;
 }
 
@@ -892,8 +892,8 @@ onUnmounted(() => {
 }
 
 .auto-save-tip.unsaved {
-  color: #92783a;
-  background: #fff5d9;
+  color: var(--paper-seal);
+  background: var(--paper-tint);
 }
 
 /* ========== 响应式 ========== */
