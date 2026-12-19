@@ -707,7 +707,7 @@ onUnmounted(() => {
   padding: 0 18px;
   border: 1px solid var(--paper-rule);
   border-radius: 16px;
-  background: rgba(255, 255, 252, 0.78);
+  background: var(--paper-card);
   box-shadow: 0 8px 22px rgba(59, 92, 70, 0.04);
 }
 
@@ -733,7 +733,7 @@ onUnmounted(() => {
   padding: 13px 16px;
   border: 1px solid var(--paper-rule);
   border-radius: 14px;
-  background: rgba(255, 255, 252, 0.7);
+  background: var(--paper-card);
   box-shadow: none;
   font-size: 14px;
   line-height: 1.6;
@@ -764,7 +764,7 @@ onUnmounted(() => {
 }
 
 .editor-wrapper:focus-within {
-  box-shadow: 0 0 0 3px rgba(116, 185, 146, 0.15);
+  box-shadow: 0 0 0 3px rgba(161, 85, 42, 0.14);
 }
 
 /* ========== 右侧设置面板 ========== */
@@ -772,7 +772,7 @@ onUnmounted(() => {
   width: 292px;
   flex-shrink: 0;
   padding: 42px 28px;
-  background: rgba(255, 254, 250, 0.72);
+  background: var(--paper-card);
   border-left: 1px solid var(--paper-rule);
   overflow-y: auto;
 }

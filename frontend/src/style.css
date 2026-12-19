@@ -198,7 +198,7 @@
   background: var(--primary-light);
   border-color: var(--primary-light);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(79, 143, 220, 0.28);
+  box-shadow: 0 8px 20px rgba(161, 85, 42, 0.18);
 }
 
 .el-button--primary:active {
@@ -229,7 +229,7 @@
 .el-input__wrapper.is-focus {
   box-shadow:
     0 0 0 1px var(--primary) inset,
-    0 0 0 3px rgba(79, 143, 220, 0.16) !important;
+    0 0 0 3px rgba(161, 85, 42, 0.16) !important;
 }
 
 .el-input__inner {
@@ -253,7 +253,7 @@
 
 .el-textarea__inner:focus {
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(79, 143, 220, 0.16) !important;
+  box-shadow: 0 0 0 3px rgba(161, 85, 42, 0.16) !important;
 }
 
 .el-select__wrapper {
@@ -265,7 +265,7 @@
 .el-select__wrapper.is-focused {
   box-shadow:
     0 0 0 1px var(--primary) inset,
-    0 0 0 3px rgba(79, 143, 220, 0.16) !important;
+    0 0 0 3px rgba(161, 85, 42, 0.16) !important;
 }
 
 .el-select__selection {
@@ -440,51 +440,52 @@
 }
 
 .el-button--primary {
-  color: #fff !important;
-  background: #6aaed6 !important;
-  border-color: #6aaed6 !important;
-  box-shadow: 0 4px 10px rgba(106, 174, 214, 0.18) !important;
+  color: #fffaf0 !important;
+  background: var(--paper-accent) !important;
+  border-color: var(--paper-accent) !important;
+  box-shadow: none !important;
 }
 
 .el-button--primary:hover {
-  background: #559ac5 !important;
-  border-color: #559ac5 !important;
+  background: color-mix(in srgb, var(--paper-accent) 86%, #000000) !important;
+  border-color: color-mix(in srgb, var(--paper-accent) 86%, #000000) !important;
+  box-shadow: none !important;
 }
 
 .el-button--success {
-  color: #29463a !important;
-  background: #91cfad !important;
-  border-color: #91cfad !important;
-  box-shadow: 0 4px 10px rgba(120, 200, 160, 0.18) !important;
+  color: #fffaf0 !important;
+  background: var(--paper-success) !important;
+  border-color: var(--paper-success) !important;
+  box-shadow: none !important;
 }
 
 .el-button--success:hover {
-  background: #78c8a0 !important;
-  border-color: #78c8a0 !important;
+  background: color-mix(in srgb, var(--paper-success) 86%, #000000) !important;
+  border-color: color-mix(in srgb, var(--paper-success) 86%, #000000) !important;
 }
 
 .el-button--warning {
-  color: #5c4820 !important;
-  background: #f2d478 !important;
-  border-color: #f2d478 !important;
-  box-shadow: 0 4px 10px rgba(242, 200, 75, 0.18) !important;
+  color: #fffaf0 !important;
+  background: var(--paper-warning) !important;
+  border-color: var(--paper-warning) !important;
+  box-shadow: none !important;
 }
 
 .el-button--warning:hover {
-  background: #ebc45c !important;
-  border-color: #ebc45c !important;
+  background: color-mix(in srgb, var(--paper-warning) 86%, #000000) !important;
+  border-color: color-mix(in srgb, var(--paper-warning) 86%, #000000) !important;
 }
 
 .el-button--danger {
-  color: #6d3c43 !important;
-  background: #f2b5b7 !important;
-  border-color: #f2b5b7 !important;
-  box-shadow: 0 4px 10px rgba(241, 167, 189, 0.18) !important;
+  color: #fffaf0 !important;
+  background: var(--paper-seal) !important;
+  border-color: var(--paper-seal) !important;
+  box-shadow: none !important;
 }
 
 .el-button--danger:hover {
-  background: #eb9da3 !important;
-  border-color: #eb9da3 !important;
+  background: color-mix(in srgb, var(--paper-seal) 86%, #000000) !important;
+  border-color: color-mix(in srgb, var(--paper-seal) 86%, #000000) !important;
 }
 
 /* 后台列表里的轻量操作：统一为文字操作，避免鼠标经过时某一项突然变成胶囊。 */
@@ -500,22 +501,22 @@
 
 .admin-layout .el-button--primary.is-text,
 .admin-layout .el-button--primary.is-link {
-  color: #386e8f !important;
+  color: var(--paper-accent) !important;
 }
 
 .admin-layout .el-button--danger.is-text,
 .admin-layout .el-button--danger.is-link {
-  color: #92555d !important;
+  color: var(--paper-seal) !important;
 }
 
 .admin-layout .el-button--success.is-text,
 .admin-layout .el-button--success.is-link {
-  color: #3e7b5b !important;
+  color: var(--paper-success) !important;
 }
 
 .admin-layout .el-button--warning.is-text,
 .admin-layout .el-button--warning.is-link {
-  color: #80672a !important;
+  color: var(--paper-warning) !important;
 }
 
 .admin-layout .el-button.is-text:not(.is-disabled):hover,
@@ -2298,4 +2299,17 @@ html body .el-dropdown-menu {
 html body .el-dropdown-menu__item:not(.is-disabled):hover {
   background: var(--paper-tint);
   color: var(--paper-ink);
+}
+/* ===== 纸感语义补色：按钮的语义色也走纸墨 ===== */
+:root {
+  --paper-success: #6f8558;
+  --paper-warning: #a97b2c;
+}
+[data-theme='light'] {
+  --paper-success: #6f8558;
+  --paper-warning: #a97b2c;
+}
+[data-theme='dark'] {
+  --paper-success: #9aaf7d;
+  --paper-warning: #d8a860;
 }

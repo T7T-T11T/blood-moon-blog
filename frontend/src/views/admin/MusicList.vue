@@ -37,10 +37,8 @@
         <el-table-column prop="status" label="状态" width="100">
           <template #default="{ row }">
             <el-switch
-              v-model="row.status"
-              :active-value="'已通过'"
-              :inactive-value="'已下架'"
-              @change="toggleActive(row)"
+              :model-value="row.status !== '已下架'"
+              @change="(val) => onToggleStatus(row, val)"
             />
           </template>
         </el-table-column>
@@ -351,6 +349,17 @@ async function submitEdit() {
   } finally {
     saving.value = false;
   }
+}
+
+/**
+ * 状态开关换算
+ * v-model 直接绑字符串 status 时，只要库里的值不是「已通过/已下架」这两个字面量，
+ * Element Plus 就会告警 model-value 非法，并在挂载时误触发一次 change（等于自动写库）。
+ * 这里用布尔开关 + 显式换算，避免误写。
+ */
+function onToggleStatus(row, val) {
+  row.status = val ? '已通过' : '已下架';
+  toggleActive(row);
 }
 
 /**
