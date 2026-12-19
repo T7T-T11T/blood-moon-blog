@@ -47,87 +47,109 @@
 
     <!-- 文章表格 -->
     <div v-loading="loading" class="table-container">
-      <el-table :data="articles" stripe style="width: 100%">
-        <!-- 文章标题列 -->
+<el-table :data="articles" stripe row-key="id" class="article-table" style="width: 100%">
+        <!-- 文章列：标题 + 单行摘要 -->
         <el-table-column label="文章" min-width="280">
           <template #default="{ row }">
             <div class="article-cell" @click="goToEdit(row.id)">
               <h4 class="article-title">
-                <el-tag v-if="row.is_top" type="danger" size="small" effect="dark" class="top-tag"
-                  >置顶</el-tag
-                >
-                {{ row.title }}
+                <el-tag v-if="row.is_top" type="danger" size="small" effect="dark" class="top-tag">
+                  置顶
+                </el-tag>
+                <span class="article-title-text">{{ row.title }}</span>
               </h4>
-              <p v-if="row.summary" class="article-summary">{{ row.summary }}</p>
+              <p v-if="row.summary" class="article-summary" :title="row.summary">
+                {{ row.summary }}
+              </p>
             </div>
           </template>
         </el-table-column>
 
         <!-- 分类列 -->
-        <el-table-column label="分类" width="120">
+        <el-table-column v-if="!isVeryNarrow" label="分类" width="92">
           <template #default="{ row }">
-            <el-tag v-if="row.category_name" type="info" effect="plain">
+            <el-tag v-if="row.category_name" type="info" effect="plain" class="category-tag">
               {{ row.category_name }}
             </el-tag>
             <span v-else class="no-data">未分类</span>
           </template>
         </el-table-column>
 
-        <!-- 标签列 -->
-        <el-table-column label="标签" width="180">
+        <!-- 标签列：最多两个，超出用 +N，绝不换行 -->
+        <el-table-column label="标签" width="172">
           <template #default="{ row }">
             <div v-if="row.tags?.length" class="tags-cell">
-              <el-tag v-for="tag in row.tags.slice(0, 2)" :key="tag.id" size="small" effect="plain">
+              <el-tag
+                v-for="tag in row.tags.slice(0, 2)"
+                :key="tag.id"
+                size="small"
+                effect="plain"
+                class="tag-item"
+                :title="tag.name"
+              >
                 {{ tag.name }}
               </el-tag>
-              <el-tag v-if="row.tags.length > 2" size="small" effect="plain" type="info">
-                +{{ row.tags.length - 2 }}
-              </el-tag>
+              <el-tooltip
+                v-if="row.tags.length > 2"
+                :content="row.tags.slice(2).map((t) => t.name).join('、')"
+                placement="top"
+              >
+                <span class="tag-more">+{{ row.tags.length - 2 }}</span>
+              </el-tooltip>
             </div>
             <span v-else class="no-data">-</span>
           </template>
         </el-table-column>
 
         <!-- 状态列 -->
-        <el-table-column label="状态" width="100">
+        <el-table-column label="状态" width="80" align="center">
           <template #default="{ row }">
-            <el-tag :type="row.status === '已发布' ? 'success' : 'warning'" effect="light">
+            <el-tag :type="row.status === '已发布' ? 'success' : 'warning'" effect="light" size="small">
               {{ row.status }}
             </el-tag>
           </template>
         </el-table-column>
 
-        <!-- 阅读量列 -->
-        <el-table-column label="阅读" width="80" align="center">
+        <!-- 阅读量：窄屏隐藏 -->
+        <el-table-column v-if="!isNarrow" label="阅读" width="64" align="center">
           <template #default="{ row }">
             <span class="view-count">{{ row.view_count || 0 }}</span>
           </template>
         </el-table-column>
 
-        <!-- 创建时间列 -->
-        <el-table-column label="创建时间" width="160">
+        <!-- 创建时间：窄屏隐藏，只显示到分钟，悬停看完整 -->
+        <el-table-column v-if="!isNarrow" label="时间" width="100">
           <template #default="{ row }">
-            <span class="date-text">{{ formatDate(row.created_at) }}</span>
+            <el-tooltip :content="formatDate(row.created_at)" placement="top">
+              <span class="date-text">{{ formatDateShort(row.created_at) }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
 
-        <!-- 操作列 -->
-        <el-table-column label="操作" width="280" fixed="right">
+        <!-- 操作列：图标按钮 + 悬停提示 -->
+        <el-table-column label="操作" width="156" align="right">
           <template #default="{ row }">
             <div class="row-actions">
-              <el-button type="primary" size="small" text @click="goToEdit(row.id)">编辑</el-button>
-              <el-button
-                :type="row.is_top ? 'warning' : 'info'"
-                size="small"
-                text
-                @click="handleToggleTop(row)"
-              >
-                {{ row.is_top ? '取消置顶' : '置顶' }}
-              </el-button>
+              <el-tooltip content="编辑" placement="top">
+                <el-button type="primary" size="small" text class="icon-btn" @click="goToEdit(row.id)">
+                  <el-icon><Edit /></el-icon>
+                </el-button>
+              </el-tooltip>
+              <el-tooltip :content="row.is_top ? '取消置顶' : '置顶'" placement="top">
+                <el-button
+                  :type="row.is_top ? 'warning' : 'info'"
+                  size="small"
+                  text
+                  class="icon-btn"
+                  @click="handleToggleTop(row)"
+                >
+                  <el-icon><component :is="row.is_top ? Bottom : Top" /></el-icon>
+                </el-button>
+              </el-tooltip>
+              <!-- el-dropdown 的默认插槽必须是按钮本身，中间不能再套 el-tooltip，否则触发区域错乱 -->
               <el-dropdown trigger="click" @command="(cmd) => handleExportSingle(row.id, cmd)">
-                <el-button type="success" size="small" text>
+                <el-button type="success" size="small" text class="icon-btn" title="导出">
                   <el-icon><Download /></el-icon>
-                  导出
                 </el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
@@ -136,7 +158,11 @@
                   </el-dropdown-menu>
                 </template>
               </el-dropdown>
-              <el-button type="danger" size="small" text @click="handleDelete(row)">删除</el-button>
+              <el-tooltip content="删除" placement="top">
+                <el-button type="danger" size="small" text class="icon-btn" @click="handleDelete(row)">
+                  <el-icon><Delete /></el-icon>
+                </el-button>
+              </el-tooltip>
             </div>
           </template>
         </el-table-column>
@@ -173,9 +199,9 @@
  * 作用：展示文章列表，支持状态筛选、关键词搜索、分页、编辑跳转、删除确认。
  * 依赖 API：getArticles / deleteArticle
  */
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { Search, Plus, Document, Download } from '@element-plus/icons-vue';
+import { Search, Plus, Document, Download, Edit, Top, Bottom, Delete } from '@element-plus/icons-vue';
 import { getArticles, deleteArticle, exportArticle, toggleTop } from '@/api/articles';
 
 const router = useRouter();
@@ -200,6 +226,31 @@ const filterStatus = ref('全部');
 
 /** 搜索关键词 */
 const searchKeyword = ref('');
+
+/** 窄屏断点：<1280 隐藏「阅读」「时间」 */
+const mqNarrow = window.matchMedia('(max-width: 1279px)');
+/** 更窄断点：<1100 再隐藏「分类」 */
+const mqVeryNarrow = window.matchMedia('(max-width: 1099px)');
+const isNarrow = ref(mqNarrow.matches);
+const isVeryNarrow = ref(mqVeryNarrow.matches);
+
+function syncBreakpoints() {
+  isNarrow.value = mqNarrow.matches;
+  isVeryNarrow.value = mqVeryNarrow.matches;
+}
+
+/**
+ * 短日期：MM-DD HH:mm，完整时间走 tooltip
+ * @param {string} dateStr - 后端时间字符串
+ * @returns {string} 格式化后的短时间
+ */
+function formatDateShort(dateStr) {
+  if (!dateStr) return '-';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return '-';
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 
 /** 状态筛选选项 */
 const tabs = [
@@ -428,6 +479,13 @@ async function handleExportArticles() {
 
 onMounted(() => {
   loadArticles();
+  mqNarrow.addEventListener('change', syncBreakpoints);
+  mqVeryNarrow.addEventListener('change', syncBreakpoints);
+});
+
+onUnmounted(() => {
+  mqNarrow.removeEventListener('change', syncBreakpoints);
+  mqVeryNarrow.removeEventListener('change', syncBreakpoints);
 });
 </script>
 
@@ -507,28 +565,38 @@ onMounted(() => {
   border-radius: var(--radius-lg);
   padding: 16px;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 
+/* ========== 文章列 ========== */
 .article-cell {
   cursor: pointer;
+  min-width: 0;
 }
 
-.article-cell:hover .article-title {
+.article-cell:hover .article-title-text {
   color: var(--primary);
 }
 
 .article-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.2s var(--ease-out);
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 标题文字要单独包一层：flex 容器上的 ellipsis 对纯文本子节点不生效 */
+.article-title-text {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s var(--ease-out);
 }
 
 .top-tag {
@@ -536,12 +604,15 @@ onMounted(() => {
   font-size: 11px;
 }
 
+/* 摘要：单行截断，宽屏也不铺满整行 */
 .article-summary {
-  font-size: 12px;
-  color: var(--text-secondary);
+  max-width: min(100%, 520px);
   margin: 0;
-  white-space: nowrap;
   overflow: hidden;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
@@ -550,21 +621,55 @@ onMounted(() => {
   color: var(--text-tertiary);
 }
 
+/* ========== 标签列：不换行 ========== */
 .tags-cell {
   display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 4px;
-  flex-wrap: wrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tag-item {
+  flex: 0 0 auto;
+  max-width: 64px;
+}
+
+.tag-item :deep(.el-tag__content) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag-more {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.category-tag {
+  max-width: 100%;
+}
+
+.category-tag :deep(.el-tag__content) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .view-count {
-  font-size: 14px;
-  color: var(--text-primary);
+  font-size: 13px;
   font-weight: 500;
+  color: var(--text-primary);
 }
 
 .date-text {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 /* ========== 空状态 ========== */
@@ -603,11 +708,12 @@ onMounted(() => {
   }
 }
 
-/* ========== 行操作按钮间距 ========== */
+/* ========== 行操作：图标按钮 ========== */
 .row-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 2px;
   white-space: nowrap;
 }
 
@@ -616,7 +722,28 @@ onMounted(() => {
   margin-left: 0 !important;
 }
 
+.row-actions .icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.row-actions .icon-btn .el-icon {
+  font-size: 15px;
+}
+
 /* 工具栏按钮间距：flex gap 已接管，消除 Element Plus 默认 margin 造成的双倍间距 */
 .header-right .el-button {
   margin-left: 0;
+
+/* ========== 锁定表格布局：列宽按声明走，不被内容撑开 ========== */
+.article-table :deep(.el-table__header),
+.article-table :deep(.el-table__body) {
+  table-layout: fixed;
+}
+
+.article-table :deep(.cell) {
+  overflow: hidden;
+}
 }</style>
