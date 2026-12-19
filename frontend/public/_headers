@@ -1,8 +1,9 @@
-# Cloudflare Pages 缓存配置
-# 文档参考：https://developers.cloudflare.com/pages/platform/headers/
+# Cloudflare Pages 缓存与安全响应头
+# 文档：https://developers.cloudflare.com/pages/configuration/headers/
+# 注意：_headers 的路径匹配只支持单个 * splat 和 :placeholder，
+# 不支持 {png,jpg} 这类花括号展开 —— 写了不会报错，但会静默失效。
 
-# index.html - 禁止缓存，确保每次加载最新版本
-# 因为 index.html 引用了带 hash 的 JS/CSS 文件
+# 兜底：默认不缓存 + 全站安全响应头
 /*
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
@@ -12,30 +13,50 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://blood-moon-blog-api.2198789717.workers.dev; worker-src 'self'; manifest-src 'self'
 
-# 带 hash 的静态资源 - 长期缓存（文件名含 hash，内容变则 hash 变）
+# 图片：7 天（封面/配图很少变，Service Worker 还会二次兜底）
+/*.png
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.jpeg
+  Cache-Control: public, max-age=604800
+/*.gif
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+
+# 字体：一年
+/*.woff2
+  Cache-Control: public, max-age=31536000
+/*.woff
+  Cache-Control: public, max-age=31536000
+/*.ttf
+  Cache-Control: public, max-age=31536000
+
+# 构建产物：文件名带 hash，一年 + immutable
+# 先 ! 摘掉兜底里的 no-cache，否则会拼出两个互相矛盾的 max-age
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
 
-# 图片资源 - 中等缓存（文章封面/配图很少变化，7 天足够；Service Worker 还会二次兜底）
-/*.{png,jpg,jpeg,gif,webp,svg,ico}
-  Cache-Control: public, max-age=604800
+# 无 hash 的入口脚本：必须每次回源，缓存一年会把新版永远锁在客户端
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache
+/theme-init.js
+  ! Cache-Control
+  Cache-Control: no-cache
 
-# 字体资源 - 长期缓存
-/*.{woff,woff2,ttf,eot,otf}
-  Cache-Control: public, max-age=31536000
-
-# JS/CSS 文件 - 长期缓存（带 hash）
-/*.{js,css}
-  Cache-Control: public, max-age=31536000
-
-# API 请求 - 禁止缓存
+# API：禁止缓存
 /api/*
   Cache-Control: no-store
 
-# Vditor 编辑器静态资源（本地化，跟随依赖版本变化）- 30 天缓存
-# 放在最后，确保不被上面的 /*.{js,css}（一年缓存）覆盖
+# Vditor 静态资源（本地化，跟随依赖版本变）：30 天
 /vditor/*
-  # /* 上的 no-cache 会并进来，先摘掉再单独设
   ! Cache-Control
   Cache-Control: public, max-age=2592000
