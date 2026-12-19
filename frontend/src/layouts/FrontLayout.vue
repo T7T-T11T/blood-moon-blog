@@ -277,8 +277,9 @@ onUnmounted(() => {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  /* 用 inset 代替 100vw：vw 含滚动条宽度，桌面端会多出几像素横向滚动 */
+  right: 0;
+  bottom: 0;
   z-index: 0;
   background:
     radial-gradient(circle at 10% 14%, rgba(242, 200, 75, 0.22), transparent 30%),
@@ -290,8 +291,8 @@ onUnmounted(() => {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  bottom: 0;
   z-index: 1;
   background:
     radial-gradient(circle at 35% 74%, rgba(79, 143, 220, 0.07), transparent 28%),

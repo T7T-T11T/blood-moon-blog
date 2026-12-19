@@ -123,7 +123,24 @@
   /* ===== 代码块表面 ===== */
   --code-surface: #0f1622;
   --code-ink: #dbe4f0;
+
+  /* ===== 纸感编辑 token（视觉方向 B）=====
+     标题走衬线、卡片走直角、分隔走发丝线。
+     组件里只用这组变量，别再写死颜色，改这里就能整体换调子。 */
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia,
+    'Times New Roman', serif;
+  --paper-bg: #f8f4ea;
+  --paper-card: #fffdf8;
+  --paper-ink: #23282c;
+  --paper-ink-soft: #4c5259;
+  --paper-muted: #8c8577;
+  --paper-rule: #d8cfba;
+  --paper-rule-strong: #b6aa91;
+  --paper-tint: #efeadb;
+  --paper-accent: #a1552a;
+  --paper-seal: #9c3b34;
 }
+
 
 /* ========== 亮色主题 ========== */
 [data-theme='light'] {
@@ -1519,7 +1536,20 @@ body {
 
   --code-surface: #0b0f16;
   --code-ink: #cfd8e6;
+
+  /* 纸感编辑：暗色不是反相，是「夜里的牛皮纸」 */
+  --paper-bg: #15161a;
+  --paper-card: #1b1d22;
+  --paper-ink: #ece7db;
+  --paper-ink-soft: #c2bdb1;
+  --paper-muted: #8f8a7d;
+  --paper-rule: #2f2d29;
+  --paper-rule-strong: #4a463d;
+  --paper-tint: #212329;
+  --paper-accent: #e2a173;
+  --paper-seal: #e0887e;
 }
+
 
 /* 布局层里写死的浅色，深色下兜住 */
 [data-theme='dark'] .front-layout .fixed-bg {
