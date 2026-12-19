@@ -128,7 +128,7 @@
       <div class="footer-inner">
         <GGBondSticker mood="sleeping" size="sm" />
         <router-link to="/privacy">{{ t('隐私与访问统计') }}</router-link>
-        <a class="footer-rss" href="/api/rss" target="_blank" rel="noopener">RSS</a>
+        <a class="footer-rss" :href="rssUrl" :title="t('RSS 订阅')" target="_blank" rel="noopener">RSS</a>
         <span class="footer-brand">{{ siteName }}</span>
         <span class="footer-divider">·</span>
         <span class="footer-copy">© {{ currentYear }}</span>
@@ -170,6 +170,9 @@ const siteName = computed(() => settingsState.siteName || '寿冬与秋');
 const siteDescription = computed(() => settingsState.siteDescription || '');
 const footerText = computed(() => settingsState.footerText || '');
 const siteIcp = computed(() => settingsState.siteIcp || '');
+
+/** RSS 真实地址：站点根 /api/rss 只是 302，订阅器要能直接 200 的 API 地址 */
+const rssUrl = `${(import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')}/rss`;
 
 /** 当前年份 */
 const currentYear = new Date().getFullYear();

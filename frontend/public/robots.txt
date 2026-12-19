@@ -19,4 +19,6 @@ Disallow: /login
 Disallow: /api/
 
 # 站点地图位置（帮助搜索引擎快速发现所有页面）
-Sitemap: https://blood-moon-blog.pages.dev/api/sitemap.xml
+# 指向 Workers 上真能返回 200 的地址；站点根 /api/sitemap.xml 只是 302 跳转
+# 注：跨域 sitemap 部分搜索引擎要求先在后台验证该域名，验证后才会照此抓取
+Sitemap: https://blood-moon-blog-api.2198789717.workers.dev/api/sitemap.xml
