@@ -281,10 +281,15 @@ onUnmounted(() => {
   right: 0;
   bottom: 0;
   z-index: 0;
-  background:
-    radial-gradient(circle at 10% 14%, rgba(242, 200, 75, 0.22), transparent 30%),
-    radial-gradient(circle at 87% 22%, rgba(120, 200, 160, 0.18), transparent 29%),
-    #f8f7f1;
+  /* 纸感底：一层极淡的暖色，加一层大尺度噪点纹理，不用彩色光斑 */
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(161, 85, 42, 0.05), transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 105, 80, 0.022) 0 1px,
+      transparent 1px 4px
+    );
 }
 
 .fixed-bg-overlay {
@@ -294,9 +299,7 @@ onUnmounted(() => {
   right: 0;
   bottom: 0;
   z-index: 1;
-  background:
-    radial-gradient(circle at 35% 74%, rgba(79, 143, 220, 0.07), transparent 28%),
-    radial-gradient(circle at 74% 83%, rgba(241, 167, 189, 0.07), transparent 24%);
+  background: none;
   pointer-events: none;
 }
 
