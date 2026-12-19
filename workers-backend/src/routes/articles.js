@@ -25,8 +25,20 @@ import { Hono } from 'hono';
 import { getDatabase } from '../db.js';
 import { authMiddleware, adminMiddleware, verifyToken } from '../auth.js';
 import { PUBLIC_CARD_COLUMNS, toPublicCard } from '../lib/articleCard.js';
+import { publicCache } from '../lib/publicCache.js';
 
 const articlesRouter = new Hono();
+
+// 公开只读接口统一走 60 秒边缘缓存。
+// 这些数据对所有匿名访客都是同一份，缓存后能挡掉绝大部分 Supabase 查询。
+// 注意：不要给 /public/:id 加，它每次访问都要自增 view_count，属于写操作。
+articlesRouter.use('/public', publicCache(60));
+articlesRouter.use('/public/hot', publicCache(60));
+articlesRouter.use('/public/latest', publicCache(60));
+articlesRouter.use('/public/archives', publicCache(60));
+articlesRouter.use('/public/related/:id', publicCache(60));
+articlesRouter.use('/public/category/:slug', publicCache(60));
+articlesRouter.use('/public/tag/:slug', publicCache(60));
 
 async function enrichCategories(db, articles) {
   const categoryIds = [...new Set(articles.map((article) => article.category_id).filter(Boolean))];

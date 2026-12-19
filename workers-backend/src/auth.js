@@ -296,14 +296,23 @@ export async function verifyTokenSilently(authHeader, secret) {
  * @returns {string} 用户 IP 地址
  */
 export function getClientIp(c) {
+  // Cloudflare 会覆盖写入这个头，客户端伪造不了，优先信任
   const cfIp = c.req.header('CF-Connecting-IP')
-  if (cfIp) return cfIp
+  if (cfIp) return cfIp.trim()
 
+  // 回退：X-Forwarded-For 是「客户端, 代理1, 代理2」的追加链，
+  // 最左侧由客户端自己填写、可以随意伪造；只有最右侧（离我们最近的一跳）可信
   const forwarded = c.req.header('X-Forwarded-For')
-  if (forwarded) return forwarded.split(',')[0].trim()
+  if (forwarded) {
+    const hops = forwarded
+      .split(',')
+      .map((ip) => ip.trim())
+      .filter(Boolean)
+    if (hops.length > 0) return hops[hops.length - 1]
+  }
 
   const realIp = c.req.header('X-Real-IP')
-  if (realIp) return realIp
+  if (realIp) return realIp.trim()
 
   return '127.0.0.1'
 }
