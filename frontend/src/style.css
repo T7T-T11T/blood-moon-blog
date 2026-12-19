@@ -142,46 +142,8 @@
 }
 
 
-/* ========== 亮色主题 ========== */
-[data-theme='light'] {
-  --primary: #a1552a;
-  --primary-light: #bd7448;
-  --primary-dark: #7a3d1c;
-  --primary-bg: rgba(161, 85, 42, 0.1);
-  --accent: #9c3b34;
-
-  --text-primary: #23282c;
-  --text-secondary: #4c5259;
-  --text-tertiary: #8c8577;
-  --text-placeholder: #a89f8d;
-  --text-body: #33383d;
-  --code-bg: #efe9da;
-  --code-color: #7a3d1c;
-
-  --bg-body: #f8f4ea;
-  --bg-card: #fffdf8;
-  --bg-hover: #efeadb;
-  --bg-sidebar: #f2ecdd;
-
-  --border: #d8cfba;
-  --border-light: #e6ddc9;
-
-  --link: #7a3d1c;
-  --link-hover: #5c2b13;
-
-  --hero-bg: #f3eddd;
-  --hero-slab: #efe6cf;
-  --hero-line: #ded3ba;
-  --hero-mint: #e6ebdd;
-
-  --code-surface: #2a2620;
-  --code-ink: #e8e1d2;
-
-  --shadow-sm: 0 1px 0 rgba(53, 42, 24, 0.04);
-  --shadow-md: 0 2px 6px rgba(53, 42, 24, 0.05);
-  --shadow-lg: 0 8px 20px rgba(53, 42, 24, 0.07);
-  --shadow-xl: 0 16px 36px rgba(53, 42, 24, 0.08);
-}
+/* 亮色 token 直接写在 :root 里（见文件顶部），这里不再抄一遍；
+   只有 [data-theme='dark'] 需要覆盖同名变量，两处定义会漂移。 */
 
 /* ========== Element Plus 主题覆盖 ========== */
 .el-button {
