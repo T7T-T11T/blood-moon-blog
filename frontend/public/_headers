@@ -36,4 +36,6 @@
 # Vditor 编辑器静态资源（本地化，跟随依赖版本变化）- 30 天缓存
 # 放在最后，确保不被上面的 /*.{js,css}（一年缓存）覆盖
 /vditor/*
+  # /* 上的 no-cache 会并进来，先摘掉再单独设
+  ! Cache-Control
   Cache-Control: public, max-age=2592000
