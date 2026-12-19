@@ -7,17 +7,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- 主题防闪：在样式生效前定好 data-theme，避免深色用户先看到一帧米黄 -->
-    <script>
-      (function () {
-        try {
-          var mode = localStorage.getItem('site-theme') || 'auto';
-          var dark =
-            mode === 'dark' ||
-            (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-        } catch (e) {}
-      })();
-    </script>
+    <!-- 单独成文件，好让 CSP 收紧到 script-src 'self'，不用给内联脚本开白名单 -->
+    <script src="/theme-init.js"></script>
     <!-- ========== SEO 基础 ========== -->
     <title>寿冬与秋 - 记录技术与成长</title>
     <meta

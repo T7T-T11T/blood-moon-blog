@@ -25,6 +25,7 @@ import './style.css';
 import lazyLoad from './directives/lazyLoad';
 import { initTheme } from './utils/theme';
 import { installReveal } from './utils/reveal';
+import { startTokenRefresh } from './utils/tokenRefresh';
 
 const app = createApp(App);
 
@@ -40,6 +41,9 @@ initTheme();
 
 // 入场动效：路由切换后重新观察 .reveal
 installReveal(router);
+
+// 登录态续期：token 剩余寿命不足 6 小时时自动换新的，避免用到一半被 401 踢掉
+startTokenRefresh();
 
 
 // 注册图片懒加载自定义指令

@@ -10,6 +10,15 @@
  *       因此使用 Web Crypto API 原生实现 JWT 和密码哈希
  */
 
+/** 单张访问令牌有效期：24 小时（原来是 7 天，token 泄露后的可利用窗口太长） */
+export const ACCESS_TOKEN_TTL = 24 * 60 * 60
+/** 会话最长存活时间：30 天。续期最多续到这个点，之后必须重新登录 */
+export const SESSION_MAX_AGE = 30 * 24 * 60 * 60
+/** 签发者标识：只认本服务签出的 token */
+export const TOKEN_ISSUER = 'blood-moon-blog'
+/** 受众标识：token 被挪用去别处时直接作废 */
+export const TOKEN_AUDIENCE = 'blood-moon-blog-admin'
+
 /**
  * Base64URL 编码
  * @param {ArrayBuffer|Uint8Array} data - 要编码的数据
@@ -175,17 +184,24 @@ export async function verifyPassword(password, storedHash) {
  * @param {Object} payload - Token 载荷（包含 userId, username, role）
  * @param {string} secret - JWT 签名密钥（至少 32 个字符）
  * @param {Object} env - Hono 环境变量（用于取 JWT_SECRET）
+ * @param {Object} [options] - { ttlSeconds, sessionStartedAt }
  * @returns {Promise<string>} JWT Token
  */
-export async function generateToken(payload, secret, env) {
+export async function generateToken(payload, secret, env, options = {}) {
   const finalSecret = getJwtSecret({ JWT_SECRET: secret ?? env?.JWT_SECRET })
 
   const header = { alg: 'HS256', typ: 'JWT' }
   const now = Math.floor(Date.now() / 1000)
+  // 单张 token 默认只活 24 小时；会话总时长靠 sst（会话起点）在 verify 阶段兜底
+  const ttlSeconds = Number.isFinite(options.ttlSeconds) ? options.ttlSeconds : ACCESS_TOKEN_TTL
+  const sessionStartedAt = Number.isFinite(options.sessionStartedAt) ? options.sessionStartedAt : now
   const tokenPayload = {
     ...payload,
+    iss: TOKEN_ISSUER,
+    aud: TOKEN_AUDIENCE,
+    sst: sessionStartedAt,
     iat: now,
-    exp: now + 7 * 24 * 60 * 60
+    exp: now + ttlSeconds
   }
   const headerB64 = base64UrlEncode(stringToBytes(JSON.stringify(header)))
   const payloadB64 = base64UrlEncode(stringToBytes(JSON.stringify(tokenPayload)))
@@ -219,9 +235,15 @@ export async function verifyToken(token, secret) {
     // 解码载荷
     const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(payloadB64)))
 
+    // 签发者/受众校验：别处签的、或者被挪用去别的服务的 token 一律不认
+    if (payload.iss !== TOKEN_ISSUER || payload.aud !== TOKEN_AUDIENCE) return null
+
     // 检查过期时间
     const now = Math.floor(Date.now() / 1000)
     if (!Number.isFinite(payload.exp) || payload.exp <= now) return null
+
+    // 会话总时长兜底：无论如何续期，一个会话也不许活过 SESSION_MAX_AGE
+    if (!Number.isFinite(payload.sst) || now - payload.sst > SESSION_MAX_AGE) return null
 
     return payload
   } catch {

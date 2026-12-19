@@ -3,6 +3,7 @@
  *
  * 功能：
  * - POST /api/auth/login - 用户登录
+ * - POST /api/auth/refresh - 用未过期的 token 换一张新 token（滑动续期）
  * - GET /api/auth/profile - 获取当前用户信息
  * - PUT /api/auth/password - 修改密码
  * - PUT /api/auth/profile - 更新用户资料
@@ -88,6 +89,33 @@ authRouter.post('/login', async (c) => {
     })
   } catch (error) {
     console.error('Login error:', error)
+    return c.json({ code: 500, message: '服务器错误' }, 500)
+  }
+})
+
+/**
+ * POST /api/auth/refresh
+ * 滑动续期：拿一张还没过期的 token 换一张新的（有效期重置为 24 小时）
+ * 会话起点 sst 原样带过去，所以一个会话最多续到 SESSION_MAX_AGE（30 天）
+ */
+authRouter.post('/refresh', authMiddleware, async (c) => {
+  const user = c.get('user')
+
+  try {
+    const token = await generateToken(
+      {
+        userId: user.userId,
+        username: user.username,
+        role: user.role === 'admin' ? 'admin' : 'user'
+      },
+      c.env.JWT_SECRET,
+      c.env,
+      { sessionStartedAt: user.sst }
+    )
+
+    return c.json({ code: 200, data: { token }, message: '续期成功' })
+  } catch (error) {
+    console.error('Refresh token error:', error)
     return c.json({ code: 500, message: '服务器错误' }, 500)
   }
 })
